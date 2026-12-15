@@ -3,9 +3,9 @@ name: shoppinggeddor
 description: Shoppinggeddor crea campagne Google Ads Search per brand e per categoria che sostituiscono le Shopping di un e-commerce (moda e retail). Parte da vendite e report Google Ads e consegna analisi, ad group, keyword a frase con URL dalla sitemap, negative, annunci RSA con 15 titoli e 4 descrizioni, Excel per Google Ads Editor e report. Usala quando si parla di stop o fine delle Shopping, di spostare Shopping su Search o di campagne Search per i brand o le categorie più vendute di un cliente, anche se la skill non viene nominata.
 ---
 
-# Shoppinggeddor v0.2
+# Shoppinggeddor v0.3
 
-Versione corrente: **0.2** (15/12/2026). Aggiornamenti e versioni: vedi in fondo.
+Versione corrente: **0.3** (15/12/2026). Aggiornamenti e versioni: vedi in fondo.
 
 Trasforma la domanda che passava dalle Shopping in due campagne Search: **Brand** (un ad group per brand) e **Categorie** (un ad group per tipo di prodotto). Il punto di partenza sono i dati del cliente, non le ipotesi: quasi sempre la maggior parte del valore arriva da ricerche che contengono il nome di un brand venduto, e le ricerche generiche rendono meno. Il lavoro serve a misurarlo, a costruire le campagne di conseguenza e a scrivere annunci che promettono solo quello che il sito mantiene.
 
@@ -15,6 +15,8 @@ Dall'utente:
 - Export vendite e-commerce per brand e tipo di prodotto degli ultimi 30 giorni (es. Shopify "Articoli venduti online x Brand"); se c'è, lo stesso export per la stessa stagione dell'anno scorso.
 - Report Google Ads prodotti (Item ID, Brand, Product title, costo, conversioni o costo/conv. e valore/costo) e report termini di ricerca, per gli ultimi 30 giorni e per la stessa stagione dell'anno scorso.
 - URL della sitemap, località dello store fisico, strategia di offerta (se non la dice: Massimizza le conversioni e lo scrivi nel report), eventuali liste di negative proprie.
+
+L'elenco preciso dei report e delle colonne riconosciute dagli script è nel `README.md`, sezione "Come usarla": se l'utente chiede cosa esportare, rispondi da lì.
 
 Se manca qualcosa di essenziale (i report Google Ads del periodo attuale, il dominio), chiedilo con una domanda sola. Il resto si assume e si scrive nel report. Se il progetto ha documenti sul tono dei brand o sui target, leggili prima di scrivere i testi.
 
@@ -104,5 +106,6 @@ Quando l'utente chiede di modificare la skill:
 5. Pubblica nel repo pubblico GitHub `sante23/shoppinggeddor`: file aggiornati nella radice, pacchetto in `release/shoppinggeddor-vX.Y.skill` (i vecchi restano), riga nuova nella tabella versioni del `README.md`. Il repo è pubblico: niente nomi di clienti, domini, indirizzi o dati di vendita nei file.
 
 ## Changelog
+- **0.3** (15/12/2026): elenco dei report e delle colonne da allegare nel README; `load_reports.py` legge anche i numeri in formato italiano (1.234,50).
 - **0.2** (15/12/2026): repo pubblico dedicato `sante23/shoppinggeddor`; esempio anonimizzato in `assets/example_plan.json` (cliente "Esempio Moda"); riferimenti al cliente tolti da regole e schema.
 - **0.1** (14/12/2026): prima versione, nata dalle campagne Search Brand e Categorie di un e-commerce moda multibrand dopo lo stop delle Shopping. Script per caricare i report, analizzare, controllare le negative e costruire l'Excel; regole per i testi; schema del report.

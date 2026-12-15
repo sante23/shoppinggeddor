@@ -90,9 +90,16 @@ def parse_range(line):
     return None
 
 
-def num(series):
-    return pd.to_numeric(series.astype(str).str.replace(",", "", regex=False).str.replace("%", "", regex=False)
-                         .str.replace("--", "0", regex=False).str.strip(), errors="coerce").fillna(0)
+def italian_numbers(series):
+    """True se i numeri usano la virgola decimale (1.234,50), come negli export in italiano."""
+    s = series.dropna().astype(str).str.strip()
+    return bool(s.str.contains(r",\d{1,2}$").any() and not s.str.contains(r"\.\d{1,2}$").any())
+
+
+def num(series, it=False):
+    s = series.astype(str).str.replace("%", "", regex=False).str.replace("--", "0", regex=False).str.strip()
+    s = s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False) if it else s.str.replace(",", "", regex=False)
+    return pd.to_numeric(s, errors="coerce").fillna(0)
 
 
 def load_ads(path, head):
@@ -106,21 +113,23 @@ def load_ads(path, head):
         c = pick(cols, COLS[k])
         if c:
             out[k] = df[c].astype(str).str.strip()
+    ccost = pick(cols, COLS["cost"])
+    it = italian_numbers(df[ccost]) if ccost else False
     for k in ["impr", "clicks", "cost"]:
         c = pick(cols, COLS[k])
-        out[k] = num(df[c]) if c else 0.0
+        out[k] = num(df[c], it) if c else 0.0
     cconv, cval = pick(cols, COLS["conv"]), pick(cols, COLS["value"])
     ccpa, croas = pick(cols, COLS["cpa"]), pick(cols, COLS["roas"])
     if cconv:
-        out["conv"] = num(df[cconv])
+        out["conv"] = num(df[cconv], it)
     elif ccpa:
-        cpa = num(df[ccpa]); out["conv"] = (out["cost"] / cpa.where(cpa > 0)).fillna(0)
+        cpa = num(df[ccpa], it); out["conv"] = (out["cost"] / cpa.where(cpa > 0)).fillna(0)
     else:
         out["conv"] = 0.0
     if cval:
-        out["value"] = num(df[cval])
+        out["value"] = num(df[cval], it)
     elif croas:
-        out["value"] = out["cost"] * num(df[croas])
+        out["value"] = out["cost"] * num(df[croas], it)
     else:
         out["value"] = 0.0
     if "term" in out:
@@ -135,10 +144,11 @@ def load_sales(path):
     b, t, s = pick(cols, SALES_COLS["brand"]), pick(cols, SALES_COLS["ptype"]), pick(cols, SALES_COLS["sales"])
     if not (b and t and s):
         return None
-    out = pd.DataFrame({"brand": df[b].str.strip(), "ptype": df[t].str.strip(), "sales": num(df[s])})
+    it = italian_numbers(df[s])
+    out = pd.DataFrame({"brand": df[b].str.strip(), "ptype": df[t].str.strip(), "sales": num(df[s], it)})
     for k in ["items", "returns", "orders"]:
         c = pick(cols, SALES_COLS[k])
-        out[k] = num(df[c]) if c else 0.0
+        out[k] = num(df[c], it) if c else 0.0
     return out[out["brand"].notna() & (out["brand"] != "nan")]
 
 

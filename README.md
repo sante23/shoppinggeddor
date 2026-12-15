@@ -2,7 +2,7 @@
 
 Skill per Claude che costruisce le campagne Google Ads Search **Brand** e **Categorie** con cui un e-commerce sostituisce le Shopping. Lavora sui dati del cliente: vendite per brand e tipo di prodotto, report prodotti e termini di ricerca di Google Ads, sitemap del sito.
 
-Versione corrente: **0.2** (15/12/2026)
+Versione corrente: **0.3** (15/12/2026)
 
 ## Cosa consegna
 
@@ -14,17 +14,76 @@ Versione corrente: **0.2** (15/12/2026)
 
 ## Installazione
 
-- **Claude (app e web):** scarica [release/shoppinggeddor-v0.2.skill](release/shoppinggeddor-v0.2.skill) e caricalo dove si gestiscono le skill.
+- **Claude (app e web):** scarica [release/shoppinggeddor-v0.3.skill](release/shoppinggeddor-v0.3.skill) e caricalo dove si gestiscono le skill.
 - **Claude Code:** `git clone https://github.com/sante23/shoppinggeddor.git ~/.claude/skills/shoppinggeddor`
 
-## Uso
+## Come usarla
 
-Dai a Claude:
-1. l'export vendite per brand e tipo di prodotto degli ultimi 30 giorni;
-2. i report Google Ads prodotti e termini di ricerca, ultimi 30 giorni e stessa stagione dell'anno scorso;
-3. URL della sitemap, città dello store fisico e strategia di offerta.
+Allega tutti i file nella stessa richiesta e scrivi, per esempio: "con lo stop delle Shopping creiamo le Search per brand e categorie per questo cliente".
 
-Poi chiedi, per esempio: "con lo stop delle Shopping creiamo le Search per brand e categorie per questo cliente".
+I file vanno bene esportati in inglese o in italiano, con i numeri in formato inglese (1,234.50) o italiano (1.234,50). Le colonne in più non danno fastidio: vengono ignorate.
+
+### Riepilogo dei file
+
+| File | Periodo | Obbligatorio |
+| --- | --- | --- |
+| 1. Report prodotti Google Ads | Ultimi 30 giorni | Sì |
+| 1. Report prodotti Google Ads | Stessa stagione dell'anno scorso | Consigliato |
+| 2. Report termini di ricerca Google Ads | Ultimi 30 giorni | Sì |
+| 2. Report termini di ricerca Google Ads | Stessa stagione dell'anno scorso | Consigliato |
+| 3. Vendite e-commerce per brand e tipo di prodotto | Ultimi 30 giorni | Sì |
+| 3. Vendite e-commerce per brand e tipo di prodotto | Stessa stagione dell'anno scorso | Facoltativo |
+
+"Stessa stagione dell'anno scorso" vuol dire i mesi che stanno per arrivare, presi un anno prima: lavorando a dicembre, per esempio, dicembre e gennaio dell'anno scorso.
+
+### 1. Report prodotti Google Ads
+
+Report delle campagne Shopping e Performance Max a livello di prodotto, esportato in CSV dall'editor dei report di Google Ads. Lascia le due righe che Google mette sopra la tabella (nome del report e intervallo di date): la skill legge il periodo da lì.
+
+| Dato | Nome della colonna (inglese / italiano) | Serve |
+| --- | --- | --- |
+| ID prodotto | Item ID / ID articolo | Sì, riconosce il report da questa colonna |
+| Brand | Brand / Marca | Sì |
+| Titolo prodotto | Product Title / Titolo prodotto | Sì |
+| Tipo di prodotto | Product type (1st level) / Tipo di prodotto (1° livello) | Consigliato |
+| Impressioni | Impr. / Impressioni | Sì |
+| Clic | Clicks / Clic | Sì |
+| Costo | Cost / Costo | Sì |
+| Conversioni | Conversions / Conversioni, oppure Cost / conv. / Costo/conv. | Sì, una delle due |
+| Valore conversioni | Conv. value / Valore conv., oppure Conv. value / cost / Valore conv./costo | Sì, una delle due |
+
+### 2. Report termini di ricerca Google Ads
+
+Termini di ricerca delle stesse campagne, stesso formato e stesse due righe iniziali.
+
+| Dato | Nome della colonna (inglese / italiano) | Serve |
+| --- | --- | --- |
+| Termine di ricerca | Search term / Termine di ricerca | Sì, riconosce il report da questa colonna |
+| Impressioni | Impr. / Impressioni | Sì |
+| Clic | Clicks / Clic | Sì |
+| Costo | Cost / Costo | Sì |
+| Conversioni | Conversions / Conversioni, oppure Cost / conv. / Costo/conv. | Sì, una delle due |
+| Valore conversioni | Conv. value / Valore conv., oppure Conv. value / cost / Valore conv./costo | Sì, una delle due |
+
+### 3. Vendite e-commerce
+
+Vendite online per brand e tipo di prodotto, per esempio il report Shopify "Articoli venduti online x Brand" in CSV. Se il nome del file contiene le date (`..._2026-11-14_-_2026-12-14.csv`, come negli export Shopify), la skill legge il periodo da lì.
+
+| Dato | Nome della colonna | Serve |
+| --- | --- | --- |
+| Brand | Venditore del prodotto / Product vendor / Vendor / Brand / Fornitore | Sì |
+| Tipo di prodotto | Tipo di prodotto / Product type | Sì |
+| Vendite | Vendite totali / Total sales / Vendite nette / Net sales | Sì |
+| Articoli venduti | Articoli venduti netti / Net items sold / Articoli venduti / Quantity | Consigliato |
+| Resi | Storni vendite totali / Returns / Resi | Facoltativo |
+| Ordini | Ordini / Orders | Facoltativo |
+
+### Da scrivere nella richiesta
+
+- URL della sitemap del sito (es. `https://www.sito.it/sitemap.xml`).
+- Città o indirizzo dello store fisico, se c'è.
+- Strategia di offerta (se non la indichi: Massimizza le conversioni).
+- Eventuali negative già usate dal cliente e documenti sul tono dei brand.
 
 ## File
 
@@ -40,5 +99,6 @@ Richiede Python con `pandas` e `openpyxl`.
 
 | Versione | Data | Note |
 | --- | --- | --- |
+| 0.3 | 15/12/2026 | Elenco dei report e delle colonne da allegare; numeri in formato italiano |
 | 0.2 | 15/12/2026 | Repo pubblico dedicato, esempio anonimizzato |
 | 0.1 | 14/12/2026 | Prima versione (non pubblica) |
