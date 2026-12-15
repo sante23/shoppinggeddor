@@ -16,7 +16,7 @@ Versione corrente: **0.3** (15/12/2026)
 
 - **Claude (app e web):** scarica [release/shoppinggeddor-v0.3.skill](release/shoppinggeddor-v0.3.skill) e caricalo dove si gestiscono le skill.
 - **Claude Code:** `git clone https://github.com/sante23/shoppinggeddor.git ~/.claude/skills/shoppinggeddor`
-- **Skill per l'import in Editor:** scarica [release/shoppinggeddor-editor-v0.1.skill](release/shoppinggeddor-editor-v0.1.skill) e caricalo allo stesso modo. Con Claude Code, dopo il clone: `ln -s ~/.claude/skills/shoppinggeddor/shoppinggeddor-editor ~/.claude/skills/shoppinggeddor-editor`
+- **Skill per l'import in Editor:** scarica [release/shoppinggeddor-editor-v0.2.skill](release/shoppinggeddor-editor-v0.2.skill) e caricalo allo stesso modo. Con Claude Code, dopo il clone: `ln -s ~/.claude/skills/shoppinggeddor/shoppinggeddor-editor ~/.claude/skills/shoppinggeddor-editor`
 
 ## Dall'Excel a Google Ads Editor
 
@@ -25,8 +25,9 @@ Versione corrente: **0.3** (15/12/2026)
 - Scrive un file con campagne, località, gruppi, keyword, annunci e negative, e uno a parte con sitelink, callout e snippet, che a livello account valgono per tutte le campagne.
 - Se trova qualcosa che Editor rifiuterebbe (testi lunghi, URL rotti, gruppi inesistenti) non scrive niente e indica foglio e riga.
 - Le campagne arrivano in pausa, con AI Max, testi generati ed espansione dell'URL spenti: da Editor 2.14 sono accesi di base nelle nuove Search.
+- La prima colonna è l'ID account Google Ads del cliente, ripetuto su ogni riga: senza, Editor può rifiutare il file.
 
-Per usarla: allega l'Excel e scrivi "preparami il file per Google Ads Editor". I CSV sono controllati sulle regole di Google, ma la prima volta conviene confrontarli con un export del proprio Editor: la skill spiega come.
+Per usarla: allega l'Excel e scrivi "preparami il file per Google Ads Editor, account 123-456-7890" con l'ID del cliente. I CSV sono controllati sulle regole di Google, ma la prima volta conviene confrontarli con un export del proprio Editor: la skill spiega come.
 
 ## Come usarla
 
@@ -119,4 +120,5 @@ Richiede Python con `pandas` e `openpyxl`.
 
 | Versione | Data | Note |
 | --- | --- | --- |
+| 0.2 | 15/12/2026 | Colonna Account obbligatoria, lettura di "opzione Presenza" e delle località da escludere, guida ai triangoli gialli |
 | 0.1 | 15/12/2026 | Prima versione: dall'Excel ai CSV per Google Ads Editor |

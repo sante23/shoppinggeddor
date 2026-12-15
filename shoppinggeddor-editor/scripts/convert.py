@@ -2,7 +2,7 @@
 """Trasforma l'Excel di shoppinggeddor in file pronti per Google Ads Editor (Account > Importa > Da file).
 
 Uso:
-  python convert.py CLIENTE.xlsx --out CARTELLA [--nome Cliente] [--stato paused|enabled]
+  python convert.py CLIENTE.xlsx --account 123-456-7890 --out CARTELLA [--nome Cliente] [--stato paused|enabled]
                     [--budget "Nome campagna=120"] [--localita "2380:Italy"] [--lingua it]
                     [--pin] [--politica-ue no|si] [--solo-controllo]
                     [--valore "AI Max=Off"] [--colonna "AI Max=Nuovo nome"]   (se la versione di Editor usa nomi diversi)
@@ -21,13 +21,13 @@ from openpyxl import load_workbook
 
 ACCOUNT = "<Account-level>"
 NO_POL, SI_POL = "Doesn't have EU political ads", "Has EU political ads"
-MAIN_COLS = (["Campaign", "Campaign Type", "Networks", "Budget", "Budget type", "EU political ads", "Languages",
+MAIN_COLS = (["Account", "Campaign", "Campaign Type", "Networks", "Budget", "Budget type", "EU political ads", "Languages",
               "Bid Strategy Type", "Targeting method", "Exclusion method", "AI Max", "Text customization",
               "Final URL expansion", "Campaign Status", "Location", "ID", "Ad Group", "Ad Group Status",
               "Keyword", "Criterion Type", "Final URL", "Ad type"]
              + [c for i in range(1, 16) for c in (f"Headline {i}", f"Headline {i} position")]
              + [f"Description {i}" for i in range(1, 5)] + ["Path 1", "Path 2", "Status"])
-ASSET_COLS = ["Campaign", "Link Text", "Description Line 1", "Description Line 2", "Final URL",
+ASSET_COLS = ["Account", "Campaign", "Link Text", "Description Line 1", "Description Line 2", "Final URL",
               "Callout text", "Header", "Snippet Values", "Status"]
 
 # Paese: nomi accettati -> (nome Google, codice ISO numerico). ID localita' Google = 2000 + codice ISO.
@@ -161,6 +161,36 @@ def spento(v):
     return bool(re.search(r"disattiv|spent|\bno\b|disabled|\boff\b", norm(v)))
 
 
+def leggi_account(wb, es, a):
+    """ID cliente Google Ads per la prima colonna. Da --account, oppure da una riga 'ID account' del foglio Impostazioni.
+    Non si deduce mai: con l'ID di un altro cliente le campagne finirebbero nel suo account."""
+    trovati = [a.account] if a.account else []
+    sh = wb.find("Impostazioni", "Settings")
+    if sh:
+        for riga in wb.f[sh].iter_rows(min_row=2):
+            if re.match(r"(id |codice )?(account|cliente)\b|customer id", norm(riga[0].value)):
+                trovati += [x for x in (clean(wb.get(sh, c.coordinate)) for c in riga[1:]) if re.fullmatch(r"[\d\s.-]+", x)]
+    ids = set()
+    for x in trovati:
+        n = re.sub(r"\D", "", x)
+        if len(n) != 10 or re.search(r"[^\d\s.-]", x): es.errori.append(f"ID account '{x}' non valido: servono 10 cifre, es. 123-456-7890")
+        else: ids.add(f"{n[:3]}-{n[3:6]}-{n[6:]}")
+    if len(ids) > 1: es.errori.append(f"ID account diversi tra Excel e comando: {', '.join(sorted(ids))}. Quale e' quello giusto?")
+    elif not trovati and not a.senza_account:
+        es.errori.append("Manca l'ID account Google Ads: Editor lo vuole nella prima colonna. Usa --account 123-456-7890 (lo trovi in alto a destra in Google Ads)")
+    return next(iter(ids)) if len(ids) == 1 else ""
+
+
+def leggi_localita(testo):
+    """'Italia, opzione Presenza; escludere Livigno' -> (['italia'], 'livigno'). Le esclusioni si tolgono PRIMA di dividere:
+    un paese da escludere finirebbe altrimenti tra quelli scelti."""
+    g = re.sub(r"\(.*?\)", "", norm(testo)); esclusi = []
+    def via(m): esclusi.append(m.group(1).strip(" :,.")); return ";"
+    g = re.sub(r"\b(?:esclu\w*|tranne|eccetto|salvo|exclud\w*|except)\b([^;|]*)", via, g)
+    g = re.sub(r"\b(?:opzione|option)?[\s:']*(?:solo )?(?:presenza|presence)(?: (?:o|or) (?:interesse|interest))?\b'?(?: option)?", ";", g)
+    return [x.strip(" .:-") for x in re.split(r"[,;/+|]| e | and ", g) if x.strip(" .:-")], ", ".join(x for x in esclusi if x)
+
+
 def leggi_impostazioni(wb, es, a):
     sh = wb.find("Impostazioni", "Settings")
     if not sh: es.errori.append("Manca il foglio 'Impostazioni': servono campagne, budget, localita' e offerta"); return {}
@@ -210,8 +240,10 @@ def leggi_impostazioni(wb, es, a):
                 if not i.isdigit() or not n: es.errori.append(f"--localita '{x}': usa il formato ID:Nome, es. 2380:Italy")
                 else: d["geo"].append((n, i))
         else:
-            g = re.sub(r"\(.*?\)", "", norm(pick("localita", "paese", "location") or ""))
-            for p in [x.strip() for x in re.split(r"[,;/+|]| e | and ", g) if x.strip()]:
+            testo = pick("localita", "paese", "location") or ""; g, esclusi = leggi_localita(testo)
+            if esclusi: es.mano.append(f"{c}: escludi a mano in Editor le localita' indicate nell'Excel ({esclusi}) PRIMA di attivare la campagna")
+            if re.search(r"presenza o interesse|presence or interest", norm(testo)): es.avvisi.append(f"{c}: l'Excel dice 'Presenza o interesse', il file imposta 'Presenza'")
+            for p in g:
                 if p in PAESI: n, iso = PAESI[p]; d["geo"].append((n, str(2000 + iso)))
                 else: es.errori.append(f"Impostazioni, {c}: localita' '{p}' non riconosciuta. Trova l'ID su Google (geotargets) e usa --localita \"ID:Nome\"")
             if not g: es.errori.append(f"Impostazioni, {c}: localita' mancante. Senza, Editor userebbe la sua impostazione predefinita")
@@ -421,6 +453,8 @@ def scrivi(path, cols, rows, nomi={}):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("xlsx"); p.add_argument("--out", default=".")
+    p.add_argument("--account", help="ID cliente Google Ads, es. 123-456-7890: va nella prima colonna di ogni riga")
+    p.add_argument("--senza-account", action="store_true", help="scrive i file senza la colonna Account")
     p.add_argument("--nome"); p.add_argument("--stato", choices=["paused", "enabled"], default="paused")
     p.add_argument("--budget", action="append", default=[]); p.add_argument("--localita", action="append", default=[])
     p.add_argument("--lingua", help="codice (es. it). Di norma non serve: Google ha tolto la lingua dalle campagne Search")
@@ -431,11 +465,13 @@ def main():
     a = p.parse_args()
     for opt in ("valore", "colonna"):
         for x in getattr(a, opt):
-            if x.split("=")[0] not in MAIN_COLS + ASSET_COLS or "=" not in x: p.error(f"--{opt} '{x}': usa COLONNA=... con una di queste colonne: {', '.join(MAIN_COLS[:22])}")
+            if x.split("=")[0] not in MAIN_COLS + ASSET_COLS or "=" not in x: p.error(f"--{opt} '{x}': usa COLONNA=... con una di queste colonne: {', '.join(MAIN_COLS[:23])}")
     valori, nomi = (dict(x.split("=", 1) for x in getattr(a, o)) for o in ("valore", "colonna"))
     es = Esito(); wb = Foglio(a.xlsx)
+    if a.account and a.senza_account: p.error("--account e --senza-account insieme non hanno senso")
     if any("=" not in x for x in a.budget): p.error('--budget vuole il formato "Nome campagna=120"')
 
+    acc = "" if a.senza_account else leggi_account(wb, es, a)
     imp = leggi_impostazioni(wb, es, a); camp = list(imp)
     ads = leggi_annunci(wb, camp, es, a); gruppi = {}
     for x in ads: gruppi.setdefault((x["c"], x["g"]), host(x["u"]))
@@ -458,7 +494,7 @@ def main():
                   "Bid Strategy Type": d.get("Bid Strategy Type", ""), "Targeting method": "Location of presence",
                   "Exclusion method": "Location of presence", "AI Max": d["AI Max"], "Text customization": d["Text customization"],
                   "Final URL expansion": d["Final URL expansion"], "Campaign Status": a.stato.capitalize()})
-        R[-1].update({k: v for k, v in valori.items() if k != "Campaign"})
+        R[-1].update({k: v for k, v in valori.items() if k not in ("Account", "Campaign")})
     R += [{"Campaign": c, "Location": n, "ID": i} for c, d in imp.items() for n, i in d["geo"]]
     R += [{"Campaign": c, "Ad Group": g, "Ad Group Status": "Enabled"} for c, g in gruppi]
     R += [{"Campaign": k["c"], "Ad Group": k["g"], "Keyword": k["k"], "Criterion Type": k["m"], "Final URL": k["u"], "Status": "Enabled"} for k in kws]
@@ -468,10 +504,12 @@ def main():
         r.update({f"Headline {i} position": v for i, v in x["pin"].items() if v}); R.append(r)
     R += [{"Campaign": n["c"], "Ad Group": n["g"], "Keyword": n["k"], "Criterion Type": ("Negative " if n["g"] else "Campaign Negative ") + n["m"]} for n in negs]
 
+    for r in R + ass: r["Account"] = acc                   # su ogni riga: Editor legge ogni riga da sola
+
     for tit, items in (("ERRORI (Editor li rifiuterebbe: il file non viene scritto)", es.errori), ("AVVISI", es.avvisi),
                        ("SISTEMATO DA SOLO", es.corretti), ("DA FARE A MANO", es.mano)):
         if items: print(f"\n{tit}: {len(items)}"); [print("  -", x) for x in items]
-    print(f"\nCampagne {len(camp)} | gruppi {len(gruppi)} | keyword {len(kws)} | annunci {len(ads)} | negative di campagna "
+    print(f"\nAccount {acc or 'non indicato'}\nCampagne {len(camp)} | gruppi {len(gruppi)} | keyword {len(kws)} | annunci {len(ads)} | negative di campagna "
           f"{sum(not n['g'] for n in negs)} | negative di gruppo {sum(bool(n['g']) for n in negs)} | asset {len(ass)}")
     for c, d in imp.items(): print(f"  {c}: {d.get('Budget')}/giorno, {d.get('Bid Strategy Type')}, {d['Networks']}, {', '.join(n for n, _ in d['geo'])}, AI Max {d['AI Max']}, stato {a.stato}")
     if es.errori: print("\nFILE NON SCRITTI: correggi gli errori e rilancia."); sys.exit(1)

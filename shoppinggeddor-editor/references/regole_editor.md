@@ -14,6 +14,7 @@ Verificate il 15/12/2026 (versione attuale: Editor 2.14). Solidità:
 ## Colonne e valori
 | Elemento | Colonne | Valori | |
 |---|---|---|---|
+| Ogni riga | Account, prima colonna | ID cliente `123-456-7890`, uguale su tutte le righe | B |
 | Campagna | Campaign, Campaign Type, Networks, Budget, Campaign Status | `Search`; `Google Search`; maggiore di zero; `Paused` | A |
 | | Budget type | `Daily` | B |
 | | EU political ads | `Doesn't have EU political ads` | B |
@@ -36,7 +37,16 @@ Verificate il 15/12/2026 (versione attuale: Editor 2.14). Solidità:
 - Le negative di campagna nell'Excel sono `Negative Phrase` con gruppo vuoto: incollate così non sono negative di campagna. Diventano `Campaign Negative Phrase`.
 - Le intestazioni degli snippet sono una lista chiusa, diversa per lingua. In italiano "Brand" non esiste: è "Marche". Le altre: Servizi, Stili, Tipi, Destinazioni, Corsi, Quartieri, Programmi, Copertura assicurativa, Corsi di studio, Hotel consigliati, Modelli.
 - Lingua: da fine settembre 2026 Google l'ha tolta dalle campagne Search e abbina in base alla lingua degli annunci. La colonna Languages non viene scritta, salvo `--lingua`.
+- Account: la guida dice che il file può avere una colonna account con gli ID cliente e tra le colonne elenca `Account ID`; chi ha avuto l'errore "A required account column is missing" lo ha risolto con `Account` e l'ID con i trattini. Se l'import non la riconosce, si sceglie dal menu a tendina o si rigenera con `--colonna "Account=Account ID"`.
+- Località: nell'Excel la cella contiene anche l'opzione ("Italia, opzione Presenza") e a volte le esclusioni ("escludere Livigno"). Nel file entra solo il paese; l'opzione sta in Targeting method e le esclusioni sono un passaggio a mano.
 - Target CPA e ROAS: il formato del valore nel CSV non è confermato, quindi restano da impostare a mano. Un ROAS letto male (4 invece di 400%) costa più di un passaggio manuale.
+
+## Avvisi ed errori in Editor
+- Icona gialla = avviso, non blocca la pubblicazione. Icona rossa = errore, l'elemento non si pubblica finché non si corregge. (A)
+- Regola integrata "Not targeting Search Partners": avvisa sulle campagne Search con i partner spenti. Le regole integrate si possono mettere in pausa da Regole personalizzate. (A)
+- Nell'elenco delle regole integrate non ce n'è una sulle offerte di gruppo (CPC, CPM, CPA, CPV): il motivo del triangolo su quei campi vuoti non è documentato. Visto in Editor con Massimizza le conversioni il 15/12/2026.
+- Partner e Display non hanno una colonna propria: si spengono scrivendo solo `Google Search` in Networks. (A)
+- Colonne delle offerte di gruppo, se mai servissero: `Max CPC`, `Max CPM`, `Target CPA` (anche `CPA bid`), `Max CPV`, `Target CPM`. (A)
 
 ## Limiti
 Titoli 30 (3-15), descrizioni 90 (2-4), path 15, sitelink 25 con righe da 35 (due o nessuna), callout 25, snippet 3-10 valori da 25. Keyword 80 caratteri e 10 parole, senza `, ! @ % ^ ( ) = { } ; ~ < > ? \ | *`. Tre RSA attivi per gruppo. I caratteri cinesi, giapponesi e coreani valgono doppio.
@@ -44,6 +54,10 @@ Titoli 30 (3-15), descrizioni 90 (2-4), path 15, sitelink 25 con righe da 35 (du
 ## Fonti
 - Colonne CSV: https://support.google.com/google-ads/editor/answer/57747
 - Preparare il file, asset di account: https://support.google.com/google-ads/editor/answer/56368
+- Colonna account, import su più account: https://support.google.com/google-ads/editor/answer/7412706
+- Errore "A required account column is missing" e soluzione: https://krasenslavov.com/copy-google-ads-campaign/
+- Icone gialle e rosse: https://support.google.com/google-ads/editor/answer/30576
+- Regole integrate: https://support.google.com/google-ads/editor/answer/7437941
 - Passaggi dell'import: https://support.google.com/google-ads/editor/answer/30564
 - Località nel CSV: https://support.google.com/google-ads/editor/answer/30573
 - Sitelink: https://support.google.com/google-ads/editor/answer/56366

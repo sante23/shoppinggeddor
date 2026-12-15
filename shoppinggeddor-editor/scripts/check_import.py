@@ -57,6 +57,16 @@ def main():
             for h, v in zip(H, r):
                 if v != v.strip() or re.search(r"[\r\n\t �]", v) or v.startswith(("=", "#")): bad.append(f"{n} riga {i}, {h}: testo sporco o formula '{v[:40]}'")
         print(f"{n}: {enc}, {len(H)} colonne, {len(rows)} righe")
+    conti = {d.get("Account", "") for d in R}
+    if conti == {""}: note_acc = "senza colonna Account: Editor puo' rifiutare il file"
+    else:
+        note_acc = f"account {', '.join(sorted(conti - {''}))} su {sum('Account' in d for d in R)} righe su {len(R)}"
+        for d in R:
+            x = d.get("Account", "")
+            if not re.fullmatch(r"\d{3}-\d{3}-\d{4}", x): bad.append(f"{d['_f']} riga {d['_i']}: ID account '{x}', serve 123-456-7890")
+            if d["_H"][0] != "Account": bad.append(f"{d['_f']}: la colonna Account non e' la prima"); break
+        if len(conti - {""}) > 1: bad.append(f"Account diversi nei file: {sorted(conti)}")
+    print(f"Colonna Account: {note_acc}")
     by = lambda t: [d for d in R if d["_t"] == t]; L = lambda d: f"{d['_f']} riga {d['_i']}"
     camp = {d["Campaign"] for d in by("campagna")}; gr = {(d["Campaign"], d["Ad Group"]) for d in by("gruppo")}
     for d in by("campagna"):
