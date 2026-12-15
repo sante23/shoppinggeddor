@@ -1,0 +1,4253 @@
+{
+ "skill_version": "0.2",
+ "client": {
+  "name": "Esempio Moda",
+  "short": "EM",
+  "domain": "https://www.esempio-moda.it",
+  "store": "Store Esempio Moda",
+  "geo": "Italia",
+  "language": "Italiano",
+  "sitemap": "https://www.esempio-moda.it/sitemap.xml"
+ },
+ "date": "14/12/2026",
+ "bidding": "Massimizza le conversioni",
+ "campaign_names": {
+  "brand": "EM | Search | Brand",
+  "category": "EM | Search | Categorie"
+ },
+ "seasonal_note": "Testo di Natale: da sostituire dopo il 24/12 (es. saldi, tranne MC2 Saint Barth)",
+ "verified_claims": [
+  "Spedizione gratuita con InPost in Italia",
+  "Express 24-48 ore",
+  "Reso entro 14 giorni senza giustificazioni",
+  "Rimborso sul metodo di pagamento",
+  "4,6 su Google, 1.228 recensioni",
+  "Prodotti originali 100%",
+  "Negozio fisico in Italia"
+ ],
+ "banned_phrases": [
+  "scalapay",
+  "30 giorni",
+  "autorizzat",
+  "garantit"
+ ],
+ "brand_patterns": {
+  "MC2 Saint Barth": "saint\\s?barth|st\\.?\\s?barth|mc2|mc 2|s\\.barth|sain barth|saintbarth",
+  "Sprayground": "spray\\s?ground|sprygrou|sprayg",
+  "K-Way": "\\bk[\\s\\-]?way\\b|\\bkway\\b|\\bk way\\b|\\bkw\\b",
+  "Colmar Originals": "colmar",
+  "Refrigiwear": "refrig[ie]?\\s?w|refrigi|refriger|refrigue|refrigwear",
+  "Peuterey": "peuter|peutrey|peutery",
+  "Mou": "\\bmou\\b",
+  "Puraai": "puraai|pura ai|puraii",
+  "4B12": "4b12|4 b12|4b 12",
+  "Hunter": "\\bhunter\\b",
+  "Flower Mountain": "flower\\s?mountain",
+  "Marcelo Burlon": "burlon|county of milan|country of milan|marcelo",
+  "Manila Grace": "manila\\s?grace",
+  "Ecoalf": "ecoalf",
+  "Montereggi": "montereggi",
+  "Blundstone": "blundstone|blunstone|blundston",
+  "Disclaimer": "\\bdisclaimer\\b",
+  "Rains": "\\brains\\b",
+  "Goorin Bros": "goorin",
+  "Grace & Mila": "grace\\s?(&|and|e)?\\s?mila",
+  "Juicy Couture": "juicy",
+  "Red Sox": "red\\s?sox",
+  "Distretto 12": "distretto\\s?12",
+  "Verb To Do": "verb to do",
+  "Palm Angels": "palm angels",
+  "Polo Ralph Lauren": "ralph lauren",
+  "Kangol": "kangol",
+  "Ko Samui": "ko samui",
+  "Replay": "\\breplay\\b",
+  "Tavus Milano": "tavus",
+  "Vision Of Super": "vision of super",
+  "G-Star": "g[\\s\\-]?star",
+  "Esempio Moda": "esempio\\s?moda|esempiomoda"
+ },
+ "category_rules": [
+  [
+   "Pochette e borselli",
+   "pochette|borsell|marsupio|crossbody|tracolla|clutch|shoulder bag|sling"
+  ],
+  [
+   "Portafogli",
+   "portafogl|wallet|portacarte|porta carte|portamonete"
+  ],
+  [
+   "Zaini",
+   "zain|backpack|rucksack|smartpack|rolltop|daypack"
+  ],
+  [
+   "Borsoni e valigie",
+   "borson|valig|duffle|trolley|weekender|duffel|luggage|carry-on|carryon"
+  ],
+  [
+   "Borse",
+   "\\bborse?\\b|\\bbag\\b|tote|shopper|hobo|bauletto|secchiello"
+  ],
+  [
+   "Beauty case",
+   "beauty"
+  ],
+  [
+   "Giacche e cappotti",
+   "piumin|giacc|giubb|cappott|parka|bomber|gilet|smanicat|trench|impermeabil|k.?way le vrai|jacket|coat|down|blazer|montgomery|eskimo|cappa\\b|cape\\b|windbreaker|\\\\bvest\\\\b|le vrai|orsetto|\\\\bwarm\\\\b|twill|sherpa|claude|amaury"
+  ],
+  [
+   "Stivali e stivaletti",
+   "stival|boot|chelsea|polacchin|anfibi|doposci|moon boot|snow"
+  ],
+  [
+   "Sneakers",
+   "sneaker|scarpe|scarpa|shoes|trainer|runner"
+  ],
+  [
+   "Pantofole e ciabatte",
+   "pantofol|ciabatt|slipper|clog|sabot|sandal|infradito"
+  ],
+  [
+   "Felpe",
+   "felp|hoodie|sweatshirt|crewneck"
+  ],
+  [
+   "Maglieria",
+   "maglion|maglia|maglie|cardigan|dolcevita|pullover|knit|cashmere|lupetto|girocollo"
+  ],
+  [
+   "T-shirt e polo",
+   "t.?shirt|\\btee\\b|polo\\b|\\btop\\b|canotta"
+  ],
+  [
+   "Camicie",
+   "camici|blusa|shirt"
+  ],
+  [
+   "Pantaloni e jeans",
+   "pantalon|jeans|cargo|chino|jogger|leggings|trousers|pants|sweatpant"
+  ],
+  [
+   "Costumi e beachwear",
+   "costum|boxer mare|bikini|swim|slip mare|telo mare|asciugamano|beach|caftan"
+  ],
+  [
+   "Cappelli e cuffie",
+   "cappell|cuffi|berrett|beanie|\\bcap\\b|hat\\b|bucket|baseball"
+  ],
+  [
+   "Sciarpe",
+   "sciarp|foulard|scarf|scaldacollo"
+  ],
+  [
+   "Calze e intimo",
+   "calz|sock|intimo|mutand|brief|boxer|slip|underwear"
+  ],
+  [
+   "Vestiti e gonne",
+   "vestit|abito|dress|gonna|skirt|tuta"
+  ],
+  [
+   "Mystery box",
+   "mystery"
+  ]
+ ],
+ "brand_category_fallback": {
+  "k-way": "Giacche e cappotti",
+  "blundstone": "Stivali e stivaletti",
+  "hunter": "Stivali e stivaletti",
+  "puraai": "Sneakers",
+  "flower mountain": "Sneakers",
+  "4b12": "Sneakers",
+  "fessura": "Sneakers",
+  "sprayground": "Zaini",
+  "refrigiwear": "Giacche e cappotti",
+  "colmar originals": "Giacche e cappotti",
+  "peuterey": "Giacche e cappotti",
+  "ecoalf": "Giacche e cappotti",
+  "mou": "Stivali e stivaletti",
+  "rains": "Zaini",
+  "montereggi": "Giacche e cappotti"
+ },
+ "brand_groups": [
+  {
+   "name": "MC2 Saint Barth",
+   "pattern_key": "MC2 Saint Barth",
+   "sales_names": [
+    "MC2 Saint Barth"
+   ],
+   "ads_names": [
+    "mc2 saint barth"
+   ],
+   "slug": "mc2-saint-barth",
+   "path1": "saint-barth",
+   "path2": "fw26",
+   "keywords": [
+    [
+     "mc2 saint barth",
+     "mc2-saint-barth"
+    ],
+    [
+     "saint barth",
+     "mc2-saint-barth"
+    ],
+    [
+     "st barth",
+     "mc2-saint-barth"
+    ],
+    [
+     "mc2 st barth",
+     "mc2-saint-barth"
+    ],
+    [
+     "pochette saint barth",
+     "pochette-mc2-saint-barth"
+    ],
+    [
+     "saint barth pochette",
+     "pochette-mc2-saint-barth"
+    ],
+    [
+     "pochette aline saint barth",
+     "mc2-saint-barth-pochette-aline-fw26-27"
+    ],
+    [
+     "borsa saint barth",
+     "borse-mc2-saint-barth"
+    ],
+    [
+     "borse saint barth",
+     "borse-mc2-saint-barth"
+    ],
+    [
+     "saint barth borse",
+     "borse-mc2-saint-barth"
+    ],
+    [
+     "maglione saint barth",
+     "maglieria-mc2-saint-barth"
+    ],
+    [
+     "cappello saint barth",
+     "mc2-saint-barth"
+    ]
+   ],
+   "negatives": [
+    "isola",
+    "hotel",
+    "volo",
+    "voli",
+    "villa",
+    "caraibi",
+    "aeroporto",
+    "barthelemy",
+    "st barts",
+    "affitto",
+    "crociera",
+    "meteo",
+    "spiaggia"
+   ],
+   "headlines": [
+    [
+     "MC2 Saint Barth online",
+     false
+    ],
+    [
+     "Pochette Saint Barth",
+     false
+    ],
+    [
+     "Borse MC2 Saint Barth",
+     false
+    ],
+    [
+     "Collezione FW26 Saint Barth",
+     false
+    ],
+    [
+     "Saint Barth uomo e donna",
+     false
+    ],
+    [
+     "Maglieria MC2 Saint Barth",
+     false
+    ],
+    [
+     "Cuffie e cappelli Saint Barth",
+     false
+    ],
+    [
+     "Saint Barth Wax Collection",
+     false
+    ],
+    [
+     "Pochette Aline Saint Barth",
+     false
+    ],
+    [
+     "Un regalo Saint Barth",
+     true
+    ],
+    [
+     "MC2 originale al 100%",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Pochette, borse e maglieria MC2 Saint Barth della nuova collezione. Originali al 100%.",
+     false
+    ],
+    [
+     "Il mood resort di Saint Barth anche d'inverno: lana, wax e stampe da portare in città.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia e reso entro 14 giorni. Scegli con calma.",
+     false
+    ],
+    [
+     "Cerchi un regalo che piaccia davvero? Una pochette Saint Barth arriva in 24-48 ore.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Sprayground",
+   "pattern_key": "Sprayground",
+   "sales_names": [
+    "Sprayground"
+   ],
+   "ads_names": [
+    "sprayground"
+   ],
+   "slug": "sprayground",
+   "path1": "sprayground",
+   "path2": "zaini",
+   "keywords": [
+    [
+     "sprayground",
+     "sprayground"
+    ],
+    [
+     "spray ground",
+     "sprayground"
+    ],
+    [
+     "zaino sprayground",
+     "zaini-sprayground"
+    ],
+    [
+     "zaini sprayground",
+     "zaini-sprayground"
+    ],
+    [
+     "sprayground zaino",
+     "zaini-sprayground"
+    ],
+    [
+     "zaino squalo sprayground",
+     "zaini-sprayground-squalo"
+    ],
+    [
+     "pochette sprayground",
+     "borselli-sprayground"
+    ],
+    [
+     "borsello sprayground",
+     "borselli-sprayground"
+    ],
+    [
+     "marsupio sprayground",
+     "borselli-sprayground"
+    ],
+    [
+     "portafoglio sprayground",
+     "sprayground"
+    ],
+    [
+     "borsone sprayground",
+     "sprayground"
+    ],
+    [
+     "sprayground holiday",
+     "sprayground-holiday-collection-2026"
+    ]
+   ],
+   "negatives": [
+    "bape",
+    "supreme"
+   ],
+   "headlines": [
+    [
+     "Sprayground shop online",
+     false
+    ],
+    [
+     "Zaini Sprayground originali",
+     false
+    ],
+    [
+     "Sprayground originali al 100%",
+     false
+    ],
+    [
+     "Zaino squalo Sprayground",
+     false
+    ],
+    [
+     "Borselli Sprayground",
+     false
+    ],
+    [
+     "Pochette Sprayground",
+     false
+    ],
+    [
+     "Nuovi drop Sprayground",
+     false
+    ],
+    [
+     "Sprayground Holiday 2026",
+     false
+    ],
+    [
+     "Edizioni limitate Sprayground",
+     false
+    ],
+    [
+     "Quando finisce, finisce",
+     false
+    ],
+    [
+     "Regala uno Sprayground",
+     true
+    ],
+    [
+     "Portafogli Sprayground",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Zaini, pochette, borselli Sprayground originali al 100%. Gli shark sono pochi, scegli ora.",
+     false
+    ],
+    [
+     "Holiday Collection Sprayground in edizione limitata: quando un modello finisce, non torna.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost o express in 24-48 ore. Reso entro 14 giorni.",
+     false
+    ],
+    [
+     "Il regalo che a scuola notano tutti: zaini Sprayground originali, pronti da spedire.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "K-Way",
+   "pattern_key": "K-Way",
+   "sales_names": [
+    "K-Way"
+   ],
+   "ads_names": [
+    "k-way"
+   ],
+   "slug": "k-way",
+   "path1": "k-way",
+   "path2": "giacche",
+   "keywords": [
+    [
+     "k way",
+     "k-way"
+    ],
+    [
+     "kway",
+     "k-way"
+    ],
+    [
+     "giubbotto k way",
+     "giacche-k-way"
+    ],
+    [
+     "giacca k way",
+     "giacche-k-way"
+    ],
+    [
+     "piumino k way",
+     "giacche-k-way"
+    ],
+    [
+     "k way uomo",
+     "k-way-uomo"
+    ],
+    [
+     "kway uomo",
+     "k-way-uomo"
+    ],
+    [
+     "k way donna",
+     "k-way-donna"
+    ],
+    [
+     "kway donna",
+     "k-way-donna"
+    ],
+    [
+     "k way orsetto",
+     "k-way-orsetto"
+    ],
+    [
+     "kway orsetto",
+     "k-way-orsetto"
+    ],
+    [
+     "le vrai 4.0",
+     "k-way-le-vrai-4-0"
+    ],
+    [
+     "k way warm",
+     "k-way-warm"
+    ],
+    [
+     "k way bonded",
+     "k-way-bonded"
+    ],
+    [
+     "zaino k way",
+     "zaini-k-way"
+    ],
+    [
+     "zaino kway",
+     "zaini-k-way"
+    ],
+    [
+     "borsello k way",
+     "borselli-k-way"
+    ]
+   ],
+   "negatives": [
+    "keeway",
+    "moto",
+    "scooter"
+   ],
+   "headlines": [
+    [
+     "K-Way shop online",
+     false
+    ],
+    [
+     "Giacche K-Way uomo e donna",
+     false
+    ],
+    [
+     "K-Way Le Vrai 4.0",
+     false
+    ],
+    [
+     "K-Way Orsetto e Warm",
+     false
+    ],
+    [
+     "Piumini e giubbotti K-Way",
+     false
+    ],
+    [
+     "Zaini e borselli K-Way",
+     false
+    ],
+    [
+     "K-Way Bonded e Warm",
+     false
+    ],
+    [
+     "K-Way, icona dal 1965",
+     false
+    ],
+    [
+     "K-Way originali al 100%",
+     false
+    ],
+    [
+     "Giacche K-Way donna",
+     false
+    ],
+    [
+     "K-Way uomo invernale",
+     false
+    ],
+    [
+     "Regala un K-Way",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Le Vrai 4.0, Orsetto e Warm: giacche K-Way che tengono fuori pioggia e vento senza pesare.",
+     false
+    ],
+    [
+     "K-Way uomo e donna originali al 100%. Spedizione gratuita InPost e reso entro 14 giorni.",
+     false
+    ],
+    [
+     "Dal K-Way che si chiude in tasca al modello imbottito per l'inverno: scegli il tuo.",
+     false
+    ],
+    [
+     "Zaini e borselli K-Way per la città. Con la spedizione express arrivano in 24-48 ore.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Esempio Moda",
+   "pattern_key": "Esempio Moda",
+   "sales_names": [
+    "Esempio Moda"
+   ],
+   "ads_names": [
+    "esempio moda"
+   ],
+   "slug": "",
+   "path1": "esempio-moda",
+   "path2": "shop-online",
+   "keywords": [
+    [
+     "esempio moda",
+     ""
+    ],
+    [
+     "esempiomoda",
+     ""
+    ],
+    [
+     "esempio moda shop online",
+     ""
+    ],
+    [
+     "pantaloni esempio moda",
+     "esempio-moda"
+    ],
+    [
+     "esempio moda pantaloni",
+     "esempio-moda"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Esempio Moda shop online",
+     false
+    ],
+    [
+     "Esempio Moda sito ufficiale",
+     false
+    ],
+    [
+     "Oltre 30 brand selezionati",
+     false
+    ],
+    [
+     "K-Way, MC2, Sprayground",
+     false
+    ],
+    [
+     "Pantaloni Esempio Moda",
+     false
+    ],
+    [
+     "Cargo in velluto Esempio Moda",
+     false
+    ],
+    [
+     "Vieni a trovarci in negozio",
+     false
+    ],
+    [
+     "Christmas Edit 2026",
+     true
+    ],
+    [
+     "Regali per lei e per lui",
+     true
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ],
+    [
+     "Brand originali al 100%",
+     false
+    ],
+    [
+     "Nuovi arrivi Esempio Moda",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Esempio Moda: K-Way, MC2 Saint Barth, Sprayground e oltre 30 brand, originali al 100%.",
+     false
+    ],
+    [
+     "Il nostro marchio Esempio Moda: pantaloni cargo, maglieria e capi da usare ogni giorno.",
+     false
+    ],
+    [
+     "Shop online e negozio fisico. Spedizione gratuita con InPost in tutta Italia.",
+     false
+    ],
+    [
+     "4,6 su Google con oltre 1.200 recensioni. Reso entro 14 giorni senza giustificazioni.",
+     false
+    ]
+   ],
+   "keyword_notes": {}
+  },
+  {
+   "name": "Colmar Originals",
+   "pattern_key": "Colmar Originals",
+   "sales_names": [
+    "Colmar Originals"
+   ],
+   "ads_names": [
+    "colmar originals"
+   ],
+   "slug": "colmar-originals",
+   "path1": "colmar",
+   "path2": "piumini",
+   "keywords": [
+    [
+     "colmar originals",
+     "colmar-originals"
+    ],
+    [
+     "piumino colmar",
+     "piumini-colmar-originals"
+    ],
+    [
+     "colmar piumino",
+     "piumini-colmar-originals"
+    ],
+    [
+     "piumini colmar",
+     "piumini-colmar-originals"
+    ],
+    [
+     "giubbotto colmar",
+     "colmar-originals"
+    ],
+    [
+     "colmar giubbotto",
+     "colmar-originals"
+    ],
+    [
+     "giacca colmar",
+     "colmar-originals"
+    ],
+    [
+     "giubbino colmar",
+     "colmar-originals"
+    ],
+    [
+     "colmar donna",
+     "colmar-originals"
+    ],
+    [
+     "colmar uomo",
+     "colmar-originals"
+    ]
+   ],
+   "negatives": [
+    "mercatini",
+    "mercatino",
+    "francia",
+    "alsazia",
+    "hotel",
+    "strasburgo",
+    "cosa vedere",
+    "visitare",
+    "meteo",
+    "treno",
+    "volo",
+    "gita"
+   ],
+   "headlines": [
+    [
+     "Colmar Originals online",
+     false
+    ],
+    [
+     "Piumini Colmar uomo e donna",
+     false
+    ],
+    [
+     "Piumino Colmar donna",
+     false
+    ],
+    [
+     "Piumino Colmar uomo",
+     false
+    ],
+    [
+     "Colmar Originals dal 1923",
+     false
+    ],
+    [
+     "Giubbotti Colmar Originals",
+     false
+    ],
+    [
+     "Piumini lunghi Colmar",
+     false
+    ],
+    [
+     "Colmar con cappuccio eco fur",
+     false
+    ],
+    [
+     "Maglieria Colmar Originals",
+     false
+    ],
+    [
+     "Colmar originali al 100%",
+     false
+    ],
+    [
+     "Regala un piumino Colmar",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Piumini Colmar Originals uomo e donna: imbottiti, leggeri, pensati per l'inverno in città.",
+     false
+    ],
+    [
+     "Dal piumino corto al lungo con cappuccio: scegli il tuo Colmar e ricevilo in 24-48 ore.",
+     false
+    ],
+    [
+     "Colmar Originals originali al 100%. Spedizione gratuita InPost e reso entro 14 giorni.",
+     false
+    ],
+    [
+     "Un piumino Colmar sotto l'albero è un regalo che si usa ogni giorno, per tanti inverni.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Refrigiwear",
+   "pattern_key": "Refrigiwear",
+   "sales_names": [
+    "Refrigiwear"
+   ],
+   "ads_names": [
+    "refrigiwear"
+   ],
+   "slug": "refrigiwear",
+   "path1": "refrigiwear",
+   "path2": "giubbotti",
+   "keywords": [
+    [
+     "refrigiwear",
+     "refrigiwear"
+    ],
+    [
+     "refrigue",
+     "refrigiwear"
+    ],
+    [
+     "refrigerwear",
+     "refrigiwear"
+    ],
+    [
+     "refrigiwear uomo",
+     "refrigiwear"
+    ],
+    [
+     "refrigiwear donna",
+     "refrigiwear"
+    ],
+    [
+     "giubbotto refrigiwear",
+     "giacche-refrigiwear"
+    ],
+    [
+     "piumino refrigiwear",
+     "giacche-refrigiwear"
+    ],
+    [
+     "giacca refrigiwear",
+     "giacche-refrigiwear"
+    ],
+    [
+     "parka refrigiwear",
+     "giacche-refrigiwear"
+    ],
+    [
+     "hunter jacket",
+     "giacche-refrigiwear"
+    ],
+    [
+     "gilet refrigiwear",
+     "refrigiwear"
+    ],
+    [
+     "smanicato refrigiwear",
+     "refrigiwear"
+    ]
+   ],
+   "negatives": [
+    "stivali",
+    "boots",
+    "stivale"
+   ],
+   "headlines": [
+    [
+     "Refrigiwear shop online",
+     false
+    ],
+    [
+     "Giubbotti Refrigiwear",
+     false
+    ],
+    [
+     "Piumini Refrigiwear donna",
+     false
+    ],
+    [
+     "Giacche Refrigiwear uomo",
+     false
+    ],
+    [
+     "Refrigiwear, dal 1954",
+     false
+    ],
+    [
+     "Parka Refrigiwear",
+     false
+    ],
+    [
+     "Refrigiwear Hunter Jacket",
+     false
+    ],
+    [
+     "Refrigiwear per il freddo vero",
+     false
+    ],
+    [
+     "Gilet e smanicati Refrigiwear",
+     false
+    ],
+    [
+     "Refrigiwear originali al 100%",
+     false
+    ],
+    [
+     "Refrigiwear, fatto per durare",
+     false
+    ],
+    [
+     "Regala Refrigiwear",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Giubbotti, parka e piumini Refrigiwear per chi d'inverno vuole stare caldo davvero.",
+     false
+    ],
+    [
+     "Refrigiwear uomo e donna originali al 100%. Spedizione gratuita InPost in tutta Italia.",
+     false
+    ],
+    [
+     "Nato per i magazzini frigoriferi di New York, oggi Refrigiwear veste chi vive la città.",
+     false
+    ],
+    [
+     "Scegli con calma: reso entro 14 giorni e rimborso sul metodo di pagamento che hai usato.",
+     false
+    ]
+   ],
+   "keyword_notes": {
+    "hunter jacket": "Hunter Jacket è un modello Refrigiwear: nel gruppo Hunter 'jacket' è negativa"
+   }
+  },
+  {
+   "name": "Peuterey",
+   "pattern_key": "Peuterey",
+   "sales_names": [
+    "Peuterey"
+   ],
+   "ads_names": [
+    "peuterey"
+   ],
+   "slug": "peuterey",
+   "path1": "peuterey",
+   "path2": "piumini",
+   "keywords": [
+    [
+     "peuterey",
+     "peuterey"
+    ],
+    [
+     "piumino peuterey",
+     "peuterey"
+    ],
+    [
+     "peuterey piumino",
+     "peuterey"
+    ],
+    [
+     "peuterey donna",
+     "peuterey"
+    ],
+    [
+     "peuterey uomo",
+     "peuterey"
+    ],
+    [
+     "giubbotto peuterey",
+     "peuterey"
+    ],
+    [
+     "peuterey seriola",
+     "peuterey"
+    ],
+    [
+     "giacca peuterey",
+     "peuterey"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Peuterey shop online",
+     false
+    ],
+    [
+     "Piumini Peuterey donna",
+     false
+    ],
+    [
+     "Piumini Peuterey uomo",
+     false
+    ],
+    [
+     "Giubbotti Peuterey",
+     false
+    ],
+    [
+     "Peuterey uomo e donna",
+     false
+    ],
+    [
+     "Peuterey Seriola",
+     false
+    ],
+    [
+     "Peuterey originali al 100%",
+     false
+    ],
+    [
+     "Peuterey per l'inverno",
+     false
+    ],
+    [
+     "Il piumino Peuterey giusto",
+     false
+    ],
+    [
+     "Quale Peuterey fa per te?",
+     false
+    ],
+    [
+     "Regala un Peuterey",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Piumini e giubbotti Peuterey uomo e donna, originali al 100%. Spedizione gratuita InPost.",
+     false
+    ],
+    [
+     "Linee pulite e imbottiture calde: il piumino Peuterey che metti dal lunedì alla domenica.",
+     false
+    ],
+    [
+     "Non sai quale modello scegliere? Confronta i Peuterey e ricevi il tuo in 24-48 ore.",
+     false
+    ],
+    [
+     "Vieni a trovarci in negozio e shop online. Reso entro 14 giorni, senza giustificazioni.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Mou",
+   "pattern_key": "Mou",
+   "sales_names": [
+    "Mou"
+   ],
+   "ads_names": [
+    "mou"
+   ],
+   "slug": "mou",
+   "path1": "mou",
+   "path2": "stivali",
+   "keywords": [
+    [
+     "mou boots",
+     "mou"
+    ],
+    [
+     "mou stivali",
+     "mou"
+    ],
+    [
+     "stivali mou",
+     "mou"
+    ],
+    [
+     "mou eskimo",
+     "mou"
+    ],
+    [
+     "mou scarpe",
+     "mou"
+    ],
+    [
+     "scarpe mou",
+     "mou"
+    ],
+    [
+     "mou ciabatte",
+     "mou"
+    ],
+    [
+     "ciabatte mou",
+     "mou"
+    ],
+    [
+     "mou pantofole",
+     "mou"
+    ],
+    [
+     "pantofole mou",
+     "mou"
+    ],
+    [
+     "mou bounce",
+     "mou"
+    ],
+    [
+     "mou sabot",
+     "mou"
+    ],
+    [
+     "mou clog",
+     "mou"
+    ],
+    [
+     "mou donna",
+     "mou"
+    ]
+   ],
+   "negatives": [
+    "caramella",
+    "caramelle",
+    "salsa",
+    "torta",
+    "ricetta",
+    "ricette",
+    "dolce",
+    "dolci"
+   ],
+   "headlines": [
+    [
+     "Mou boots shop online",
+     false
+    ],
+    [
+     "Stivali Mou donna",
+     false
+    ],
+    [
+     "Ciabatte e sabot Mou",
+     false
+    ],
+    [
+     "Mou Eskimo originali",
+     false
+    ],
+    [
+     "Mou Bounce Clog",
+     false
+    ],
+    [
+     "Pantofole Mou donna",
+     false
+    ],
+    [
+     "Scarpe Mou donna",
+     false
+    ],
+    [
+     "Mou per piedi sempre caldi",
+     false
+    ],
+    [
+     "Mou originali al 100%",
+     false
+    ],
+    [
+     "Regala un paio di Mou",
+     true
+    ],
+    [
+     "Sneakers Mou Eskimo Bounce",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Stivali Eskimo, sabot Bounce e pantofole Mou: comodi in casa, caldi anche fuori.",
+     false
+    ],
+    [
+     "Mou originali al 100%, pronti da spedire. Spedizione gratuita InPost in tutta Italia.",
+     false
+    ],
+    [
+     "Il regalo più comodo dell'inverno? Un paio di Mou. Con l'express arriva in 24-48 ore.",
+     true
+    ],
+    [
+     "Trova il numero giusto con la guida taglie Mou. Reso entro 14 giorni se non calzano.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Puraai",
+   "pattern_key": "Puraai",
+   "sales_names": [
+    "Puraai"
+   ],
+   "ads_names": [
+    "puraai"
+   ],
+   "slug": "puraai",
+   "path1": "puraai",
+   "path2": "sneakers",
+   "keywords": [
+    [
+     "puraai",
+     "puraai"
+    ],
+    [
+     "puraai scarpe",
+     "puraai"
+    ],
+    [
+     "scarpe puraai",
+     "puraai"
+    ],
+    [
+     "puraai sneakers",
+     "puraai"
+    ],
+    [
+     "purai scarpe",
+     "puraai"
+    ],
+    [
+     "purai sneakers",
+     "puraai"
+    ],
+    [
+     "puraii",
+     "puraai"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Sneakers Puraai online",
+     false
+    ],
+    [
+     "Scarpe Puraai donna",
+     false
+    ],
+    [
+     "Scarpe Puraai uomo",
+     false
+    ],
+    [
+     "Puraai 1.01 Vintage",
+     false
+    ],
+    [
+     "Puraai 6.01 e 1.01",
+     false
+    ],
+    [
+     "Puraai originali al 100%",
+     false
+    ],
+    [
+     "Sneakers Puraai uomo e donna",
+     false
+    ],
+    [
+     "Quale Puraai scegliere?",
+     false
+    ],
+    [
+     "Puraai, stile vintage",
+     false
+    ],
+    [
+     "Regala delle Puraai",
+     true
+    ],
+    [
+     "Guida taglie Puraai",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Sneakers Puraai uomo e donna dal gusto vintage, originali al 100% e pronte da spedire.",
+     false
+    ],
+    [
+     "1.01 Vintage, 6.01 e gli altri modelli Puraai: guida taglie e consigli per scegliere.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Un paio di Puraai sotto l'albero: il regalo per chi le sneakers le sceglie con cura.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Hunter",
+   "pattern_key": "Hunter",
+   "sales_names": [
+    "Hunter"
+   ],
+   "ads_names": [
+    "hunter"
+   ],
+   "slug": "hunter",
+   "path1": "hunter",
+   "path2": "stivali",
+   "keywords": [
+    [
+     "stivali hunter",
+     "hunter"
+    ],
+    [
+     "hunter stivali",
+     "hunter"
+    ],
+    [
+     "hunter boots",
+     "hunter"
+    ],
+    [
+     "hunter chelsea",
+     "hunter"
+    ],
+    [
+     "stivaletti hunter",
+     "hunter"
+    ],
+    [
+     "hunter original",
+     "hunter"
+    ],
+    [
+     "hunter stivali pioggia",
+     "hunter"
+    ],
+    [
+     "stivali pioggia hunter",
+     "hunter"
+    ],
+    [
+     "hunter wellington",
+     "hunter"
+    ]
+   ],
+   "negatives": [
+    "hunter x hunter",
+    "monster hunter",
+    "hunter douglas",
+    "refrigiwear",
+    "jacket",
+    "giacca",
+    "piumino",
+    "film",
+    "anime",
+    "serie",
+    "gioco"
+   ],
+   "headlines": [
+    [
+     "Stivali Hunter online",
+     false
+    ],
+    [
+     "Hunter Original boots",
+     false
+    ],
+    [
+     "Stivali da pioggia Hunter",
+     false
+    ],
+    [
+     "Hunter Chelsea boots",
+     false
+    ],
+    [
+     "Stivali Hunter donna",
+     false
+    ],
+    [
+     "Stivali Hunter uomo",
+     false
+    ],
+    [
+     "Hunter Wellington alti",
+     false
+    ],
+    [
+     "Hunter originali al 100%",
+     false
+    ],
+    [
+     "Con Hunter, piedi asciutti",
+     false
+    ],
+    [
+     "Guida taglie Hunter",
+     false
+    ],
+    [
+     "Regala stivali Hunter",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Stivali Hunter in gomma, alti o Chelsea, per affrontare pioggia e fango in città.",
+     false
+    ],
+    [
+     "Hunter Original Wellington e Chelsea, originali al 100%. Spedizione gratuita InPost.",
+     false
+    ],
+    [
+     "Trova il numero giusto con la guida taglie Hunter. Reso entro 14 giorni se non calzano.",
+     false
+    ],
+    [
+     "Regala un paio di Hunter: con la spedizione express arrivano in 24-48 ore.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Marcelo Burlon",
+   "pattern_key": "Marcelo Burlon",
+   "sales_names": [
+    "Marcelo Burlon - County Of Milan"
+   ],
+   "ads_names": [
+    "marcelo burlon - county of milan"
+   ],
+   "slug": "marcelo-burlon-county-of-milan",
+   "path1": "burlon",
+   "path2": "fw26",
+   "keywords": [
+    [
+     "marcelo burlon",
+     "marcelo-burlon-county-of-milan"
+    ],
+    [
+     "county of milan",
+     "marcelo-burlon-county-of-milan"
+    ],
+    [
+     "country of milan",
+     "marcelo-burlon-county-of-milan"
+    ],
+    [
+     "felpa marcelo burlon",
+     "felpe-marcelo-burlon"
+    ],
+    [
+     "marcelo burlon felpa",
+     "felpe-marcelo-burlon"
+    ],
+    [
+     "pochette marcelo burlon",
+     "marcelo-burlon-pochette-e-borselli-fw26"
+    ],
+    [
+     "borsello marcelo burlon",
+     "marcelo-burlon-pochette-e-borselli-fw26"
+    ],
+    [
+     "marcelo burlon uomo",
+     "marcelo-burlon-uomo"
+    ],
+    [
+     "marcelo burlon donna",
+     "marcelo-burlon-donna"
+    ],
+    [
+     "t shirt marcelo burlon",
+     "marcelo-burlon-county-of-milan"
+    ],
+    [
+     "portafoglio marcelo burlon",
+     "accessori-marcelo-burlon"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Marcelo Burlon online",
+     false
+    ],
+    [
+     "Felpe Marcelo Burlon",
+     false
+    ],
+    [
+     "Pochette Marcelo Burlon",
+     false
+    ],
+    [
+     "Marcelo Burlon County of Milan",
+     false
+    ],
+    [
+     "Borselli Marcelo Burlon",
+     false
+    ],
+    [
+     "T-shirt Marcelo Burlon",
+     false
+    ],
+    [
+     "Marcelo Burlon uomo e donna",
+     false
+    ],
+    [
+     "Accessori Marcelo Burlon",
+     false
+    ],
+    [
+     "Le ali di Marcelo Burlon",
+     false
+    ],
+    [
+     "Burlon originale al 100%",
+     false
+    ],
+    [
+     "Regala Marcelo Burlon",
+     true
+    ],
+    [
+     "Collezione FW26 Burlon",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Felpe, t-shirt e pochette Marcelo Burlon County of Milan, originali al 100%.",
+     false
+    ],
+    [
+     "Le ali e le grafiche che riconosci al volo: Marcelo Burlon uomo e donna FW26.",
+     false
+    ],
+    [
+     "Portafogli, borselli e piccoli accessori Burlon da mettere sotto l'albero.",
+     true
+    ],
+    [
+     "Spedizione gratuita con InPost o express in 24-48 ore. Reso entro 14 giorni.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Flower Mountain",
+   "pattern_key": "Flower Mountain",
+   "sales_names": [
+    "Flower Mountain"
+   ],
+   "ads_names": [
+    "flower mountain"
+   ],
+   "slug": "flower-mountain",
+   "path1": "flower-mountain",
+   "path2": "sneakers",
+   "keywords": [
+    [
+     "flower mountain",
+     "flower-mountain"
+    ],
+    [
+     "flower mountains",
+     "flower-mountain"
+    ],
+    [
+     "scarpe flower mountain",
+     "flower-mountain"
+    ],
+    [
+     "flower mountain scarpe",
+     "flower-mountain"
+    ],
+    [
+     "flower mountain donna",
+     "flower-mountain"
+    ],
+    [
+     "flower mountain uomo",
+     "flower-mountain"
+    ],
+    [
+     "flower mountain sneakers",
+     "flower-mountain"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Flower Mountain online",
+     false
+    ],
+    [
+     "Sneakers Flower Mountain",
+     false
+    ],
+    [
+     "Flower Mountain donna",
+     false
+    ],
+    [
+     "Flower Mountain uomo",
+     false
+    ],
+    [
+     "Scarpe Flower Mountain",
+     false
+    ],
+    [
+     "Flower Mountain originali",
+     false
+    ],
+    [
+     "Flower Mountain, stile outdoor",
+     false
+    ],
+    [
+     "Vestibilità Flower Mountain",
+     false
+    ],
+    [
+     "Flower Mountain invernali",
+     false
+    ],
+    [
+     "Regala Flower Mountain",
+     true
+    ],
+    [
+     "Flower Mountain uomo e donna",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Sneakers Flower Mountain uomo e donna: suola grintosa e dettagli outdoor per la città.",
+     false
+    ],
+    [
+     "Flower Mountain originali al 100%. Leggi la guida alla vestibilità e scegli il numero.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni: prova le tue Flower Mountain con calma.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "4B12",
+   "pattern_key": "4B12",
+   "sales_names": [
+    "4B12"
+   ],
+   "ads_names": [
+    "4b12"
+   ],
+   "slug": "4b12",
+   "path1": "4b12",
+   "path2": "sneakers",
+   "keywords": [
+    [
+     "4b12",
+     "4b12"
+    ],
+    [
+     "4b 12",
+     "4b12"
+    ],
+    [
+     "scarpe 4b12",
+     "4b12"
+    ],
+    [
+     "4b12 scarpe",
+     "4b12"
+    ],
+    [
+     "4b12 sneakers",
+     "4b12"
+    ],
+    [
+     "4b12 playnew",
+     "4b12"
+    ],
+    [
+     "4b12 hyper",
+     "4b12"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Sneakers 4B12 online",
+     false
+    ],
+    [
+     "Scarpe 4B12 uomo",
+     false
+    ],
+    [
+     "Scarpe 4B12 donna",
+     false
+    ],
+    [
+     "4B12 Playnew e Hyper",
+     false
+    ],
+    [
+     "4B12 originali al 100%",
+     false
+    ],
+    [
+     "Sneakers 4B12 uomo e donna",
+     false
+    ],
+    [
+     "4B12 per tutti i giorni",
+     false
+    ],
+    [
+     "Guida taglie 4B12",
+     false
+    ],
+    [
+     "Nuovi arrivi 4B12",
+     false
+    ],
+    [
+     "Regala sneakers 4B12",
+     true
+    ],
+    [
+     "Le sneakers 4B12 che cerchi",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Sneakers 4B12 uomo e donna originali al 100%, pronte da spedire in tutta Italia.",
+     false
+    ],
+    [
+     "Trova il numero giusto con la guida taglie 4B12. Reso entro 14 giorni se non calzano.",
+     false
+    ],
+    [
+     "Playnew, Hyper e gli altri modelli 4B12. Spedizione gratuita InPost o express 24-48 ore.",
+     false
+    ],
+    [
+     "Un paio di 4B12 sotto l'albero: il regalo giusto per chi vive in sneakers.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Manila Grace",
+   "pattern_key": "Manila Grace",
+   "sales_names": [
+    "Manila Grace"
+   ],
+   "ads_names": [
+    "manila grace"
+   ],
+   "slug": "manila-grace",
+   "path1": "manila-grace",
+   "path2": "borse",
+   "keywords": [
+    [
+     "manila grace",
+     "manila-grace"
+    ],
+    [
+     "borse manila grace",
+     "manila-grace"
+    ],
+    [
+     "borsa manila grace",
+     "manila-grace"
+    ],
+    [
+     "manila grace borse",
+     "manila-grace"
+    ],
+    [
+     "manila grace borsa",
+     "manila-grace"
+    ],
+    [
+     "abiti manila grace",
+     "manila-grace"
+    ],
+    [
+     "manila grace abiti",
+     "manila-grace"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Manila Grace shop online",
+     false
+    ],
+    [
+     "Borse Manila Grace",
+     false
+    ],
+    [
+     "Borsa Manila Grace donna",
+     false
+    ],
+    [
+     "Abiti Manila Grace",
+     false
+    ],
+    [
+     "Giacche Manila Grace",
+     false
+    ],
+    [
+     "Manila Grace originale",
+     false
+    ],
+    [
+     "Borse a tracolla Manila Grace",
+     false
+    ],
+    [
+     "Manila Grace nuova collezione",
+     false
+    ],
+    [
+     "Borsa hobo Manila Grace",
+     false
+    ],
+    [
+     "Regala Manila Grace",
+     true
+    ],
+    [
+     "Manila Grace, stile italiano",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Borse, abiti e giacche Manila Grace: dettagli curati da portare dall'ufficio alla cena.",
+     false
+    ],
+    [
+     "Borse Manila Grace a tracolla e hobo, originali al 100%. Spedizione gratuita InPost.",
+     false
+    ],
+    [
+     "Un regalo che fa piacere davvero: una borsa Manila Grace, con l'express in 24-48 ore.",
+     true
+    ],
+    [
+     "Vieni a trovarci in negozio e shop online. Reso entro 14 giorni senza giustificazioni.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Ecoalf",
+   "pattern_key": "Ecoalf",
+   "sales_names": [
+    "Ecoalf"
+   ],
+   "ads_names": [
+    "ecoalf"
+   ],
+   "slug": "ecoalf",
+   "path1": "ecoalf",
+   "path2": "giacche",
+   "keywords": [
+    [
+     "ecoalf",
+     "ecoalf"
+    ],
+    [
+     "piumino ecoalf",
+     "giacche-ecoalf"
+    ],
+    [
+     "ecoalf piumino",
+     "giacche-ecoalf"
+    ],
+    [
+     "giacca ecoalf",
+     "giacche-ecoalf"
+    ],
+    [
+     "giubbotto ecoalf",
+     "giacche-ecoalf"
+    ],
+    [
+     "ecoalf donna",
+     "ecoalf"
+    ],
+    [
+     "ecoalf uomo",
+     "ecoalf"
+    ]
+   ],
+   "negatives": [],
+   "headlines": [
+    [
+     "Ecoalf shop online",
+     false
+    ],
+    [
+     "Piumini Ecoalf donna",
+     false
+    ],
+    [
+     "Giacche Ecoalf uomo",
+     false
+    ],
+    [
+     "Ecoalf, materiali riciclati",
+     false
+    ],
+    [
+     "Giubbotti Ecoalf",
+     false
+    ],
+    [
+     "Ecoalf uomo e donna",
+     false
+    ],
+    [
+     "Ecoalf originale al 100%",
+     false
+    ],
+    [
+     "Piumini riciclati Ecoalf",
+     false
+    ],
+    [
+     "Guida materiali Ecoalf",
+     false
+    ],
+    [
+     "Regala un capo Ecoalf",
+     true
+    ],
+    [
+     "Giacche lunghe Ecoalf",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ],
+    [
+     "Valutati 4,6 su Google",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Piumini e giacche Ecoalf uomo e donna in materiali riciclati. Originali al 100%.",
+     false
+    ],
+    [
+     "Vuoi sapere com'è fatto il tuo Ecoalf? Leggi la nostra guida ai materiali e scegli.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni e rimborso sul metodo di pagamento usato.",
+     false
+    ]
+   ]
+  }
+ ],
+ "category_groups": [
+  {
+   "name": "Giacche e cappotti",
+   "sales_types": [
+    "Giacche e cappotti",
+    "Cappe"
+   ],
+   "ads_category": "Giacche e cappotti",
+   "slug": "giacche-cappotti-uomo",
+   "path1": "giacche",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "piumino donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "piumini donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "piumino lungo donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "giubbotto donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "giacca invernale donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "cappotto donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "parka donna",
+     "giacche-cappotti-donna"
+    ],
+    [
+     "piumino uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "piumini uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giubbotto uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giubbotti uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giubbotto invernale uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giacca invernale uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "parka uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giubbino uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "cappotto uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "smanicato uomo",
+     "giacche-cappotti-uomo"
+    ],
+    [
+     "giacca impermeabile uomo",
+     "giacche-impermeabili-uomo"
+    ]
+   ],
+   "negatives": [
+    "sci",
+    "da lavoro",
+    "moto",
+    "antinfortunistica",
+    "alta visibilità",
+    "caccia",
+    "pesca"
+   ],
+   "headlines": [
+    [
+     "Piumini uomo e donna",
+     false
+    ],
+    [
+     "Giacche invernali uomo donna",
+     false
+    ],
+    [
+     "Piumino donna online",
+     false
+    ],
+    [
+     "Giubbotti uomo online",
+     false
+    ],
+    [
+     "Piumini K-Way, Colmar e altri",
+     false
+    ],
+    [
+     "Parka e cappotti di marca",
+     false
+    ],
+    [
+     "Giacche Refrigiwear e Peuterey",
+     false
+    ],
+    [
+     "Piumini lunghi da donna",
+     false
+    ],
+    [
+     "Giacche impermeabili uomo",
+     false
+    ],
+    [
+     "Piumini originali al 100%",
+     false
+    ],
+    [
+     "Il piumino da regalare",
+     true
+    ],
+    [
+     "Giacche per il freddo vero",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Piumini, parka e giubbotti uomo e donna di K-Way, Colmar, Refrigiwear e Peuterey.",
+     false
+    ],
+    [
+     "Dal piumino leggero al parka imbottito: giacche di marca originali al 100%.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni. Scegli la taglia con la nostra guida.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Borse",
+   "sales_types": [
+    "Borse"
+   ],
+   "ads_category": "Borse",
+   "slug": "borse-donna",
+   "path1": "borse",
+   "path2": "donna",
+   "keywords": [
+    [
+     "borsa donna",
+     "borse-donna"
+    ],
+    [
+     "borse donna",
+     "borse-donna"
+    ],
+    [
+     "borsa a tracolla donna",
+     "borse-donna"
+    ],
+    [
+     "borsa a spalla donna",
+     "borse-donna"
+    ],
+    [
+     "borsa firmata donna",
+     "borse-donna"
+    ],
+    [
+     "borse firmate donna",
+     "borse-donna"
+    ],
+    [
+     "borsa invernale donna",
+     "borse-donna"
+    ],
+    [
+     "borsa nera donna",
+     "borse-donna"
+    ],
+    [
+     "borsa hobo",
+     "borse-donna"
+    ],
+    [
+     "borsa shopper donna",
+     "borse-donna"
+    ],
+    [
+     "borsa uomo",
+     "borse-uomo"
+    ],
+    [
+     "borse uomo",
+     "borse-uomo"
+    ]
+   ],
+   "negatives": [
+    "zaino",
+    "pochette",
+    "portafoglio",
+    "borsello",
+    "marsupio",
+    "borsa di studio",
+    "borsa valori",
+    "borsa dell acqua",
+    "borsa acqua calda",
+    "borsa frigo",
+    "borsa termica",
+    "borsa del ghiaccio",
+    "borsa spesa",
+    "palestra",
+    "mare"
+   ],
+   "headlines": [
+    [
+     "Borse donna online",
+     false
+    ],
+    [
+     "Borse firmate da donna",
+     false
+    ],
+    [
+     "Borse a tracolla donna",
+     false
+    ],
+    [
+     "Borse MC2 e Manila Grace",
+     false
+    ],
+    [
+     "Borse invernali donna",
+     false
+    ],
+    [
+     "Borsa a spalla e hobo",
+     false
+    ],
+    [
+     "Borse Sprayground donna",
+     false
+    ],
+    [
+     "Borse originali al 100%",
+     false
+    ],
+    [
+     "Borsa nera da donna",
+     false
+    ],
+    [
+     "Una borsa da regalare",
+     true
+    ],
+    [
+     "Borse per ogni giorno",
+     false
+    ],
+    [
+     "Borse uomo e donna",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Borse donna MC2 Saint Barth, Manila Grace, Sprayground e Rains, originali al 100%.",
+     false
+    ],
+    [
+     "A tracolla, a spalla o hobo: borse da usare tutti i giorni, dal lavoro alla sera.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Cerchi un regalo per lei? Una borsa di marca arriva in 24-48 ore con l'express.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Zaini",
+   "sales_types": [
+    "Zaini"
+   ],
+   "ads_category": "Zaini",
+   "slug": "zaini-uomo",
+   "path1": "zaini",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "zaino uomo",
+     "zaini-uomo"
+    ],
+    [
+     "zaini uomo",
+     "zaini-uomo"
+    ],
+    [
+     "zaino donna",
+     "zaini-donna"
+    ],
+    [
+     "zaini donna",
+     "zaini-donna"
+    ],
+    [
+     "zaino ragazzo",
+     "zaini-uomo"
+    ],
+    [
+     "zaino ragazza",
+     "zaini-donna"
+    ],
+    [
+     "zaino impermeabile",
+     "zaini-uomo"
+    ],
+    [
+     "zaino firmato",
+     "zaini-uomo"
+    ],
+    [
+     "zaino da città",
+     "zaini-uomo"
+    ],
+    [
+     "zaino squalo",
+     "zaini-sprayground-squalo"
+    ]
+   ],
+   "negatives": [
+    "trekking",
+    "escursionismo",
+    "campeggio",
+    "alpinismo",
+    "montagna",
+    "porta bimbo",
+    "idrico",
+    "borsa",
+    "pochette",
+    "borsello"
+   ],
+   "headlines": [
+    [
+     "Zaini uomo e donna",
+     false
+    ],
+    [
+     "Zaini Sprayground originali",
+     false
+    ],
+    [
+     "Zaini di marca online",
+     false
+    ],
+    [
+     "Zaini K-Way e Rains",
+     false
+    ],
+    [
+     "Zaini impermeabili",
+     false
+    ],
+    [
+     "Zaino per la città",
+     false
+    ],
+    [
+     "Zaini per scuola e università",
+     false
+    ],
+    [
+     "Zaini con lo squalo",
+     false
+    ],
+    [
+     "Zaini originali al 100%",
+     false
+    ],
+    [
+     "Uno zaino da regalare",
+     true
+    ],
+    [
+     "Zaini edizione limitata",
+     false
+    ],
+    [
+     "Zaini uomo online",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Zaini Sprayground, K-Way e Rains per scuola, lavoro e viaggi. Originali al 100%.",
+     false
+    ],
+    [
+     "Dagli zaini con lo squalo alle edizioni limitate: trova quello che ti somiglia.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni e rimborso sul metodo di pagamento usato.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Pochette e borselli",
+   "sales_types": [
+    "Pochette e Borselli",
+    "Pochette"
+   ],
+   "ads_category": "Pochette e borselli",
+   "slug": "pochette-borselli-uomo",
+   "path1": "pochette",
+   "path2": "borselli",
+   "keywords": [
+    [
+     "pochette uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "pochette donna",
+     "pochette-donna"
+    ],
+    [
+     "borsello uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "borselli uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "borsello a tracolla uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "tracolla uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "marsupio uomo",
+     "pochette-borselli-uomo"
+    ],
+    [
+     "marsupio donna",
+     "pochette-donna"
+    ],
+    [
+     "pochette firmata",
+     "pochette-donna"
+    ],
+    [
+     "pochette invernale",
+     "pochette-donna"
+    ]
+   ],
+   "negatives": [
+    "zaino",
+    "portafoglio",
+    "trucchi",
+    "trucco",
+    "make up",
+    "cosmetici",
+    "matrimonio",
+    "sposa",
+    "cerimonia",
+    "running",
+    "corsa",
+    "bici"
+   ],
+   "headlines": [
+    [
+     "Pochette e borselli uomo",
+     false
+    ],
+    [
+     "Pochette donna online",
+     false
+    ],
+    [
+     "Borselli uomo a tracolla",
+     false
+    ],
+    [
+     "Pochette Saint Barth",
+     false
+    ],
+    [
+     "Borselli Sprayground",
+     false
+    ],
+    [
+     "Marsupi uomo e donna",
+     false
+    ],
+    [
+     "Pochette di marca online",
+     false
+    ],
+    [
+     "Pochette da regalare",
+     true
+    ],
+    [
+     "Pochette originali al 100%",
+     false
+    ],
+    [
+     "Borselli Marcelo Burlon",
+     false
+    ],
+    [
+     "Pochette uomo e donna",
+     false
+    ],
+    [
+     "Pochette invernali donna",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Pochette MC2 Saint Barth, borselli Sprayground e Marcelo Burlon, originali al 100%.",
+     false
+    ],
+    [
+     "Pochette donna e borselli uomo a tracolla: chiavi, telefono e carte sempre con te.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Un'idea regalo che non sbaglia: una pochette firmata, con reso entro 14 giorni.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Sneakers",
+   "sales_types": [
+    "Sneakers"
+   ],
+   "ads_category": "Sneakers",
+   "slug": "sneakers-uomo",
+   "path1": "sneakers",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "sneakers uomo",
+     "sneakers-uomo"
+    ],
+    [
+     "sneakers donna",
+     "sneakers-donna"
+    ],
+    [
+     "sneaker uomo",
+     "sneakers-uomo"
+    ],
+    [
+     "sneaker donna",
+     "sneakers-donna"
+    ],
+    [
+     "sneakers invernali uomo",
+     "sneakers-uomo"
+    ],
+    [
+     "sneakers invernali donna",
+     "sneakers-donna"
+    ],
+    [
+     "sneakers vintage uomo",
+     "sneakers-uomo"
+    ],
+    [
+     "sneakers vintage donna",
+     "sneakers-donna"
+    ],
+    [
+     "sneakers firmate uomo",
+     "sneakers-uomo"
+    ],
+    [
+     "sneakers firmate donna",
+     "sneakers-donna"
+    ]
+   ],
+   "negatives": [
+    "running",
+    "corsa",
+    "antinfortunistiche",
+    "antinfortunistica",
+    "calcio",
+    "calcetto",
+    "basket",
+    "lavoro",
+    "bambino",
+    "bambina"
+   ],
+   "headlines": [
+    [
+     "Sneakers uomo e donna",
+     false
+    ],
+    [
+     "Sneakers donna online",
+     false
+    ],
+    [
+     "Sneakers uomo online",
+     false
+    ],
+    [
+     "Sneakers Puraai e 4B12",
+     false
+    ],
+    [
+     "Sneakers Flower Mountain",
+     false
+    ],
+    [
+     "Sneakers vintage di marca",
+     false
+    ],
+    [
+     "Sneakers invernali",
+     false
+    ],
+    [
+     "Sneakers da tutti i giorni",
+     false
+    ],
+    [
+     "Sneakers originali al 100%",
+     false
+    ],
+    [
+     "Sneakers da regalare",
+     true
+    ],
+    [
+     "Guida taglie sneakers",
+     false
+    ],
+    [
+     "Nuovi arrivi sneakers",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Sneakers uomo e donna Puraai, 4B12 e Flower Mountain, originali al 100%.",
+     false
+    ],
+    [
+     "Modelli vintage e suole importanti per la città. Trova il numero con la guida taglie.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni e rimborso sul metodo di pagamento usato.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Pantaloni",
+   "sales_types": [
+    "Pantaloni",
+    "Jeans"
+   ],
+   "ads_category": "Pantaloni e jeans",
+   "slug": "pantaloni-uomo",
+   "path1": "pantaloni",
+   "path2": "uomo",
+   "keywords": [
+    [
+     "pantaloni cargo uomo",
+     "pantaloni-cargo-uomo"
+    ],
+    [
+     "pantalone cargo uomo",
+     "pantaloni-cargo-uomo"
+    ],
+    [
+     "pantaloni cargo",
+     "pantaloni-cargo-uomo"
+    ],
+    [
+     "pantaloni velluto uomo",
+     "pantaloni-velluto-uomo"
+    ],
+    [
+     "pantaloni in velluto uomo",
+     "pantaloni-velluto-uomo"
+    ],
+    [
+     "pantaloni uomo invernali",
+     "pantaloni-uomo"
+    ],
+    [
+     "pantaloni uomo",
+     "pantaloni-uomo"
+    ],
+    [
+     "jeans uomo",
+     "jeans-uomo"
+    ]
+   ],
+   "negatives": [
+    "donna",
+    "lavoro",
+    "antinfortunistici",
+    "moto",
+    "sci",
+    "tuta",
+    "pigiama",
+    "bambino"
+   ],
+   "headlines": [
+    [
+     "Pantaloni uomo online",
+     false
+    ],
+    [
+     "Pantaloni cargo uomo",
+     false
+    ],
+    [
+     "Pantaloni in velluto uomo",
+     false
+    ],
+    [
+     "Cargo in velluto Esempio Moda",
+     false
+    ],
+    [
+     "Pantaloni uomo invernali",
+     false
+    ],
+    [
+     "Pantaloni cargo comodi",
+     false
+    ],
+    [
+     "Pantaloni comodi per l'inverno",
+     false
+    ],
+    [
+     "Pantaloni Replay e G-Star",
+     false
+    ],
+    [
+     "Jeans uomo di marca",
+     false
+    ],
+    [
+     "Guida ai pantaloni cargo",
+     false
+    ],
+    [
+     "Pantaloni cargo Esempio Moda",
+     false
+    ],
+    [
+     "Pantaloni da regalare",
+     true
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Pantaloni cargo e in velluto uomo, anche Esempio Moda: comodi dal lunedì al sabato.",
+     false
+    ],
+    [
+     "I cargo in velluto Esempio Moda e i jeans Replay e G-Star, in un solo shop.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Taglia in dubbio? Usa la guida taglie: hai comunque 14 giorni per il reso.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Maglieria",
+   "sales_types": [
+    "Maglieria"
+   ],
+   "ads_category": "Maglieria",
+   "slug": "maglieria-felpe-uomo",
+   "path1": "maglieria",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "maglione uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "maglioni uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "maglione donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "maglioni donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "maglione lana uomo",
+     "maglieria-lana-cashmere-uomo"
+    ],
+    [
+     "maglione cashmere uomo",
+     "maglieria-lana-cashmere-uomo"
+    ],
+    [
+     "maglione cashmere donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "cardigan uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "cardigan donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "dolcevita uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "dolcevita donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "maglione girocollo uomo",
+     "maglieria-felpe-uomo"
+    ]
+   ],
+   "negatives": [
+    "natalizio",
+    "natalizi",
+    "natalizia",
+    "vacanze di natale",
+    "renna",
+    "brutto",
+    "felpa",
+    "felpe",
+    "calcio",
+    "squadra"
+   ],
+   "headlines": [
+    [
+     "Maglioni uomo e donna",
+     false
+    ],
+    [
+     "Maglioni uomo online",
+     false
+    ],
+    [
+     "Maglioni donna online",
+     false
+    ],
+    [
+     "Maglioni in lana e cashmere",
+     false
+    ],
+    [
+     "Maglieria MC2 Saint Barth",
+     false
+    ],
+    [
+     "Cardigan uomo e donna",
+     false
+    ],
+    [
+     "Dolcevita uomo e donna",
+     false
+    ],
+    [
+     "Maglioni girocollo uomo",
+     false
+    ],
+    [
+     "Maglieria Colmar e K-Way",
+     false
+    ],
+    [
+     "Un maglione da regalare",
+     true
+    ],
+    [
+     "Maglioni caldi per l'inverno",
+     false
+    ],
+    [
+     "Maglieria originale al 100%",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Maglioni uomo e donna MC2 Saint Barth, Colmar, Refrigiwear e Esempio Moda.",
+     false
+    ],
+    [
+     "Lana, cashmere e misti: maglieria calda da indossare a strati quando fa freddo.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Il regalo che si indossa tutto l'inverno: un maglione di marca, reso entro 14 giorni.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Felpe",
+   "sales_types": [
+    "Felpe"
+   ],
+   "ads_category": "Felpe",
+   "slug": "maglieria-felpe-uomo",
+   "path1": "felpe",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "felpa uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "felpe uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "felpa donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "felpe donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "felpa con cappuccio uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "felpa con cappuccio donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "felpa zip uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "felpa zip donna",
+     "maglieria-felpe-donna"
+    ],
+    [
+     "felpa girocollo uomo",
+     "maglieria-felpe-uomo"
+    ],
+    [
+     "felpa oversize donna",
+     "maglieria-felpe-donna"
+    ]
+   ],
+   "negatives": [
+    "natalizia",
+    "natalizie",
+    "vacanze di natale",
+    "calcio",
+    "squadra",
+    "maglione",
+    "maglioni",
+    "tuta",
+    "bambino",
+    "bambina"
+   ],
+   "headlines": [
+    [
+     "Felpe uomo e donna",
+     false
+    ],
+    [
+     "Felpe uomo online",
+     false
+    ],
+    [
+     "Felpe donna online",
+     false
+    ],
+    [
+     "Felpe con cappuccio uomo",
+     false
+    ],
+    [
+     "Felpe K-Way e Marcelo Burlon",
+     false
+    ],
+    [
+     "Felpe con zip uomo e donna",
+     false
+    ],
+    [
+     "Felpe girocollo di marca",
+     false
+    ],
+    [
+     "Felpe Juicy Couture donna",
+     false
+    ],
+    [
+     "Felpe Ko Samui FW26",
+     false
+    ],
+    [
+     "Felpe originali al 100%",
+     false
+    ],
+    [
+     "Una felpa da regalare",
+     true
+    ],
+    [
+     "Felpe comode per ogni giorno",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Felpe uomo e donna K-Way, Marcelo Burlon, Ko Samui e Juicy Couture, originali al 100%.",
+     false
+    ],
+    [
+     "Con cappuccio, con zip o girocollo: felpe morbide da indossare dal mattino alla sera.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni e rimborso sul metodo di pagamento usato.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Stivali e stivaletti",
+   "sales_types": [
+    "Stivaletti e stivali"
+   ],
+   "ads_category": "Stivali e stivaletti",
+   "slug": "stivaletti-stivali",
+   "path1": "stivali",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "stivali donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivaletti donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivali da pioggia donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivali pioggia",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivali di gomma donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "chelsea boots donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivali invernali donna",
+     "stivaletti-stivali"
+    ],
+    [
+     "stivali uomo",
+     "stivali-polacchine-uomo"
+    ],
+    [
+     "stivaletti uomo",
+     "stivali-polacchine-uomo"
+    ],
+    [
+     "polacchine uomo",
+     "stivali-polacchine-uomo"
+    ],
+    [
+     "chelsea boots uomo",
+     "stivali-polacchine-uomo"
+    ]
+   ],
+   "negatives": [
+    "antinfortunistici",
+    "antinfortunistica",
+    "lavoro",
+    "pesca",
+    "equitazione",
+    "moto",
+    "sicurezza",
+    "bambino",
+    "bambina"
+   ],
+   "headlines": [
+    [
+     "Stivali e stivaletti donna",
+     false
+    ],
+    [
+     "Stivali da pioggia donna",
+     false
+    ],
+    [
+     "Stivali Hunter e Mou",
+     false
+    ],
+    [
+     "Chelsea boots donna",
+     false
+    ],
+    [
+     "Stivaletti uomo e polacchine",
+     false
+    ],
+    [
+     "Stivali invernali donna",
+     false
+    ],
+    [
+     "Stivali in gomma Hunter",
+     false
+    ],
+    [
+     "Stivali Mou Eskimo",
+     false
+    ],
+    [
+     "Stivali originali al 100%",
+     false
+    ],
+    [
+     "Stivali da regalare",
+     true
+    ],
+    [
+     "Stivali caldi per l'inverno",
+     false
+    ],
+    [
+     "Stivaletti donna online",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Stivali Hunter e Mou per lei, polacchine e chelsea per lui. Tutti originali al 100%.",
+     false
+    ],
+    [
+     "Pioggia, neve o città: dagli stivali in gomma agli Eskimo foderati, scegli il tuo paio.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Trova il numero con la guida taglie. Reso entro 14 giorni senza giustificazioni.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Cappelli e cuffie",
+   "sales_types": [
+    "Cappelli e cuffie",
+    "Cappelli e berretti",
+    "Cappelli"
+   ],
+   "ads_category": "Cappelli e cuffie",
+   "slug": "cappelli-sciarpe-uomo",
+   "path1": "cappelli",
+   "path2": "cuffie",
+   "keywords": [
+    [
+     "cuffia uomo",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "cuffia donna",
+     "cappelli-sciarpe-donna"
+    ],
+    [
+     "cuffie uomo",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "cuffie donna",
+     "cappelli-sciarpe-donna"
+    ],
+    [
+     "berretto uomo",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "berretto donna",
+     "cappelli-sciarpe-donna"
+    ],
+    [
+     "cappello invernale uomo",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "cappello invernale donna",
+     "cappelli-sciarpe-donna"
+    ],
+    [
+     "cappello con visiera",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "cappello baseball",
+     "cappelli-sciarpe-uomo"
+    ],
+    [
+     "cappello pescatore",
+     "cappelli-sciarpe-uomo"
+    ]
+   ],
+   "negatives": [
+    "bluetooth",
+    "wireless",
+    "auricolari",
+    "gaming",
+    "airpods",
+    "jbl",
+    "sony",
+    "sennheiser",
+    "beats",
+    "microfono",
+    "noise cancelling",
+    "piscina",
+    "nuoto",
+    "doccia",
+    "babbo natale",
+    "elfo",
+    "carnevale",
+    "festa",
+    "laurea"
+   ],
+   "headlines": [
+    [
+     "Cappelli e cuffie uomo donna",
+     false
+    ],
+    [
+     "Cuffie invernali di marca",
+     false
+    ],
+    [
+     "Berretti uomo e donna",
+     false
+    ],
+    [
+     "Cappelli Goorin Bros",
+     false
+    ],
+    [
+     "Cappelli MC2 Saint Barth",
+     false
+    ],
+    [
+     "Cappelli con visiera",
+     false
+    ],
+    [
+     "Cuffie calde per l'inverno",
+     false
+    ],
+    [
+     "Cappelli Kangol originali",
+     false
+    ],
+    [
+     "Cappelli e sciarpe online",
+     false
+    ],
+    [
+     "Un cappello da regalare",
+     true
+    ],
+    [
+     "Cappelli originali al 100%",
+     false
+    ],
+    [
+     "Cappello baseball di marca",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Cuffie, berretti e cappelli MC2 Saint Barth, Goorin Bros, Kangol e Colmar, originali.",
+     false
+    ],
+    [
+     "Dalla cuffia invernale al cappello con visiera, per uomo e per donna.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Un piccolo regalo che si nota: un cappello di marca con reso entro 14 giorni.",
+     true
+    ]
+   ]
+  },
+  {
+   "name": "Portafogli",
+   "sales_types": [
+    "Portafogli"
+   ],
+   "ads_category": "Portafogli",
+   "slug": "portafogli-uomo",
+   "path1": "portafogli",
+   "path2": "uomo-donna",
+   "keywords": [
+    [
+     "portafoglio uomo",
+     "portafogli-uomo"
+    ],
+    [
+     "portafogli uomo",
+     "portafogli-uomo"
+    ],
+    [
+     "portafoglio donna",
+     "portafogli-donna"
+    ],
+    [
+     "portafogli donna",
+     "portafogli-donna"
+    ],
+    [
+     "portafoglio ragazzo",
+     "portafogli-uomo"
+    ],
+    [
+     "portacarte uomo",
+     "portafogli-uomo"
+    ],
+    [
+     "portafoglio firmato uomo",
+     "portafogli-uomo"
+    ],
+    [
+     "porta carte di credito",
+     "portafogli-uomo"
+    ],
+    [
+     "portafoglio piccolo uomo",
+     "portafogli-uomo"
+    ]
+   ],
+   "negatives": [
+    "titoli",
+    "investimenti",
+    "crypto",
+    "bitcoin",
+    "digitale",
+    "clienti",
+    "app",
+    "azioni",
+    "etf"
+   ],
+   "headlines": [
+    [
+     "Portafogli uomo e donna",
+     false
+    ],
+    [
+     "Portafogli uomo online",
+     false
+    ],
+    [
+     "Portafogli donna online",
+     false
+    ],
+    [
+     "Portafogli Sprayground",
+     false
+    ],
+    [
+     "Portacarte uomo di marca",
+     false
+    ],
+    [
+     "Portafogli Marcelo Burlon",
+     false
+    ],
+    [
+     "Portafoglio per ragazzo",
+     false
+    ],
+    [
+     "Portafogli originali al 100%",
+     false
+    ],
+    [
+     "Un portafoglio da regalare",
+     true
+    ],
+    [
+     "Mini portafogli e portacarte",
+     false
+    ],
+    [
+     "Portafogli con lo squalo",
+     false
+    ],
+    [
+     "Portafogli di marca online",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Portafogli e portacarte Sprayground, Marcelo Burlon e altri brand, originali al 100%.",
+     false
+    ],
+    [
+     "Un regalo facile da azzeccare: il portafoglio giusto, con reso entro 14 giorni.",
+     true
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Mini portafogli, portacarte e modelli con zip per uomo, donna e ragazzi.",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "Borsoni e valigie",
+   "sales_types": [
+    "Borsoni e Valigie"
+   ],
+   "ads_category": "Borsoni e valigie",
+   "slug": "borsoni-valigie-uomo",
+   "path1": "borsoni",
+   "path2": "valigie",
+   "keywords": [
+    [
+     "borsone da viaggio",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "borsone viaggio",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "borsone uomo",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "borsone donna",
+     "borsoni-valigie-donna"
+    ],
+    [
+     "borsone palestra",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "borsone weekend",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "valigia cabina",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "trolley cabina",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "bagaglio a mano",
+     "borsoni-valigie-uomo"
+    ],
+    [
+     "borsa da viaggio",
+     "borsoni-valigie-uomo"
+    ]
+   ],
+   "negatives": [
+    "misure",
+    "dimensioni",
+    "ryanair",
+    "easyjet",
+    "wizz",
+    "vueling",
+    "ita airways",
+    "regole",
+    "peso",
+    "kg",
+    "liquidi",
+    "noleggio"
+   ],
+   "headlines": [
+    [
+     "Borsoni da viaggio online",
+     false
+    ],
+    [
+     "Borsone weekend di marca",
+     false
+    ],
+    [
+     "Borsoni Sprayground",
+     false
+    ],
+    [
+     "Borsoni Rains impermeabili",
+     false
+    ],
+    [
+     "Valigie e trolley di marca",
+     false
+    ],
+    [
+     "Borsone palestra uomo",
+     false
+    ],
+    [
+     "Borsoni uomo e donna",
+     false
+    ],
+    [
+     "Borsone da viaggio uomo",
+     false
+    ],
+    [
+     "Borsoni originali al 100%",
+     false
+    ],
+    [
+     "Un borsone da regalare",
+     true
+    ],
+    [
+     "Bagaglio a mano di marca",
+     false
+    ],
+    [
+     "Guida al borsone da viaggio",
+     false
+    ],
+    [
+     "Spedizione gratis con InPost",
+     false
+    ],
+    [
+     "Express in 24-48 ore",
+     false
+    ],
+    [
+     "Reso entro 14 giorni",
+     false
+    ]
+   ],
+   "descriptions": [
+    [
+     "Borsoni e valigie Sprayground, Rains e K-Way per weekend, palestra e viaggi in aereo.",
+     false
+    ],
+    [
+     "Bagaglio a mano o borsone capiente: leggi la nostra guida e scegli quello giusto.",
+     false
+    ],
+    [
+     "Spedizione gratuita con InPost in tutta Italia o express in 24-48 ore.",
+     false
+    ],
+    [
+     "Reso entro 14 giorni senza giustificazioni e rimborso sul metodo di pagamento usato.",
+     false
+    ]
+   ]
+  }
+ ],
+ "negatives": {
+  "use_base": true,
+  "add": {},
+  "remove": [],
+  "category_only": {
+   "9. Brand concorrenti": [
+    "moncler",
+    "woolrich",
+    "north face",
+    "save the duck",
+    "blauer",
+    "napapijri",
+    "canada goose",
+    "herno",
+    "ciesse",
+    "rrd",
+    "bomboogie",
+    "barbour",
+    "carhartt",
+    "patagonia",
+    "stone island",
+    "dsquared",
+    "dsquared2",
+    "gcds",
+    "supreme",
+    "bape",
+    "gucci",
+    "prada",
+    "louis vuitton",
+    "vuitton",
+    "armani",
+    "moschino",
+    "pinko",
+    "liu jo",
+    "guess",
+    "michael kors",
+    "coach",
+    "furla",
+    "borbonese",
+    "piquadro",
+    "eastpak",
+    "invicta",
+    "seven",
+    "nike",
+    "adidas",
+    "new balance",
+    "jordan",
+    "lacoste",
+    "ugg",
+    "hoodrich",
+    "richmond",
+    "elisabetta franchi",
+    "diesel",
+    "levis",
+    "calvin klein",
+    "tommy hilfiger",
+    "golden goose",
+    "hogan",
+    "premiata",
+    "philippe model",
+    "vans",
+    "converse",
+    "timberland",
+    "dr martens",
+    "birkenstock",
+    "crocs",
+    "off white",
+    "balenciaga",
+    "saint laurent",
+    "valentino",
+    "fendi",
+    "burberry",
+    "chanel",
+    "dior",
+    "hermes",
+    "loewe",
+    "puma",
+    "asics",
+    "salomon",
+    "hoka",
+    "fila",
+    "kappa",
+    "champion"
+   ],
+   "10. Brand della campagna Brand (smistamento)": [
+    "saint barth",
+    "st barth",
+    "mc2",
+    "sprayground",
+    "spray ground",
+    "k way",
+    "kway",
+    "colmar",
+    "refrigiwear",
+    "refrigue",
+    "peuterey",
+    "mou",
+    "puraai",
+    "purai",
+    "4b12",
+    "hunter",
+    "marcelo burlon",
+    "burlon",
+    "county of milan",
+    "flower mountain",
+    "manila grace",
+    "ecoalf",
+    "esempio moda",
+    "esempiomoda"
+   ]
+  }
+ },
+ "assets": {
+  "sitelinks": [
+   [
+    "Regali di Natale",
+    "Idee regalo per lei e per lui",
+    "Christmas Edit 2026",
+    "https://www.esempio-moda.it/collections/regali-di-natale",
+    true
+   ],
+   [
+    "Regali sotto 50 €",
+    "Piccoli regali di marca",
+    "Originali al 100%",
+    "https://www.esempio-moda.it/collections/regali-natale-sotto-50-2026",
+    true
+   ],
+   [
+    "Nuovi arrivi",
+    "Gli ultimi capi arrivati in shop",
+    "Uomo e donna",
+    "https://www.esempio-moda.it/collections/nuovi-arrivi",
+    false
+   ],
+   [
+    "Spedizione e resi",
+    "Spedizione gratis con InPost",
+    "Reso entro 14 giorni",
+    "https://www.esempio-moda.it/pages/spedizione-e-resi",
+    false
+   ],
+   [
+    "Guida alle taglie",
+    "Trova la taglia giusta",
+    "Tabelle per brand e categoria",
+    "https://www.esempio-moda.it/pages/guida-alle-taglie",
+    false
+   ],
+   [
+    "Uomo",
+    "Giacche, maglieria e accessori",
+    "Oltre 30 brand originali",
+    "https://www.esempio-moda.it/collections/uomo",
+    false
+   ],
+   [
+    "Donna",
+    "Piumini, borse e pochette",
+    "Oltre 30 brand originali",
+    "https://www.esempio-moda.it/collections/donna",
+    false
+   ]
+  ],
+  "callouts": [
+   "Spedizione gratis InPost",
+   "Express in 24-48 ore",
+   "Reso entro 14 giorni",
+   "Prodotti originali 100%",
+   "4,6 su Google",
+   "Negozio fisico",
+   "Oltre 30 brand"
+  ],
+  "snippets": [
+   [
+    "Brand",
+    [
+     "K-Way",
+     "MC2 Saint Barth",
+     "Sprayground",
+     "Colmar Originals",
+     "Refrigiwear",
+     "Peuterey",
+     "Marcelo Burlon"
+    ]
+   ],
+   [
+    "Tipi",
+    [
+     "Piumini",
+     "Giubbotti",
+     "Borse",
+     "Pochette",
+     "Zaini",
+     "Sneakers",
+     "Maglieria"
+    ]
+   ]
+  ],
+  "location": {
+   "label": "Store Esempio Moda",
+   "text": "Città dello store: collegare la scheda Google Business Profile",
+   "status": "Indirizzo da confermare",
+   "comment": "Indirizzo da confermare con il cliente prima di collegare la scheda."
+  }
+ }
+}
