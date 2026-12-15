@@ -45,8 +45,12 @@ Verificate il 15/12/2026 (versione attuale: Editor 2.14). Solidità:
 - Icona gialla = avviso, non blocca la pubblicazione. Icona rossa = errore, l'elemento non si pubblica finché non si corregge. (A)
 - Regola integrata "Not targeting Search Partners": avvisa sulle campagne Search con i partner spenti. Le regole integrate si possono mettere in pausa da Regole personalizzate. (A)
 - Nell'elenco delle regole integrate non ce n'è una sulle offerte di gruppo (CPC, CPM, CPA, CPV): il motivo del triangolo su quei campi vuoti non è documentato. Visto in Editor con Massimizza le conversioni il 15/12/2026.
+- Un gruppo può avere offerte di più tipi insieme: conta solo quella della strategia attiva, le altre restano salvate e ignorate. (A, Google Ads API)
+- Il CPA target del gruppo vale solo se la campagna ha un CPA target, e in quel caso vince su quello della campagna. Altrimenti è ignorato. (A, Google Ads API)
+- Creando un gruppo Search senza offerte, Google mette da solo un valore in CPC, CPM, CPM target e CPV target. (B)
+- Importi sempre in unità intere: con i decimali un'installazione italiana potrebbe leggere 0.80 come 80. (C)
 - Partner e Display non hanno una colonna propria: si spengono scrivendo solo `Google Search` in Networks. (A)
-- Colonne delle offerte di gruppo, se mai servissero: `Max CPC`, `Max CPM`, `Target CPA` (anche `CPA bid`), `Max CPV`, `Target CPM`. (A)
+- Colonne delle offerte di gruppo: `Max CPC`, `Max CPM`, `Target CPA` (anche `CPA bid`), `Max CPV`, `Target CPM` (A); `Target CPV` (B).
 
 ## Limiti
 Titoli 30 (3-15), descrizioni 90 (2-4), path 15, sitelink 25 con righe da 35 (due o nessuna), callout 25, snippet 3-10 valori da 25. Keyword 80 caratteri e 10 parole, senza `, ! @ % ^ ( ) = { } ; ~ < > ? \ | *`. Tre RSA attivi per gruppo. I caratteri cinesi, giapponesi e coreani valgono doppio.
@@ -56,6 +60,9 @@ Titoli 30 (3-15), descrizioni 90 (2-4), path 15, sitelink 25 con righe da 35 (du
 - Preparare il file, asset di account: https://support.google.com/google-ads/editor/answer/56368
 - Colonna account, import su più account: https://support.google.com/google-ads/editor/answer/7412706
 - Errore "A required account column is missing" e soluzione: https://krasenslavov.com/copy-google-ads-campaign/
+- Offerte di più tipi sullo stesso gruppo: https://developers.google.com/google-ads/api/docs/campaigns/bidding/set-bids
+- CPA target del gruppo: https://developers.google.cn/google-ads/api/rest/reference/rest/v7/customers.adGroups
+- Offerte che Google mette da solo: https://www.mail-archive.com/adwords-api@googlegroups.com/msg112908.html
 - Icone gialle e rosse: https://support.google.com/google-ads/editor/answer/30576
 - Regole integrate: https://support.google.com/google-ads/editor/answer/7437941
 - Passaggi dell'import: https://support.google.com/google-ads/editor/answer/30564

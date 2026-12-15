@@ -3,9 +3,9 @@ name: shoppinggeddor-editor
 description: Trasforma l'Excel prodotto da shoppinggeddor (Annunci, Keyword, Negative, Asset, Impostazioni) nei file CSV da importare in Google Ads Editor, per qualsiasi cliente, controllando prima tutto quello che farebbe fallire l'import. Usala quando si chiede di importare, caricare o portare su Google Ads Editor le campagne Search Brand e Categorie, di avere il "file per Editor" o il CSV di un cliente, o quando un import da quell'Excel dà errori, anche se la skill non viene nominata.
 ---
 
-# Shoppinggeddor Editor v0.2
+# Shoppinggeddor Editor v0.3
 
-Versione corrente: **0.2** (15/12/2026).
+Versione corrente: **0.3** (15/12/2026).
 
 Prende l'Excel di shoppinggeddor, quello che il team legge e corregge, e ne ricava i file che Google Ads Editor importa davvero. Serve un passaggio a parte perché l'Excel non è importabile così com'è: i fogli sono separati, i testi sono formule, le negative di campagna hanno un tipo che Editor non interpreta come tale e le impostazioni sono scritte in italiano per chi legge.
 
@@ -15,9 +15,11 @@ Funziona con ogni cliente che usa lo stesso formato. Campagne, gruppi, budget, o
 
 ### 1. Converti
 ```bash
-python scripts/convert.py EXCEL.xlsx --account 123-456-7890 --out CARTELLA --nome Nome_Cliente
+python scripts/convert.py EXCEL.xlsx --account 123-456-7890 --offerte WORKDIR/metrics.csv --out CARTELLA --nome Nome_Cliente
 ```
 `--account` è l'ID cliente Google Ads e finisce nella prima colonna, `Account`, su ogni riga: senza, Editor può rifiutare il file con "A required account column is missing". Cercalo nella richiesta, nell'Excel (riga "ID account" del foglio Impostazioni, che lo script legge da solo) e nei file del progetto. Se non c'è, chiedilo: sta in alto a destra in Google Ads e nell'elenco account di Editor. Non dedurlo e non riusare quello di un altro cliente, perché le campagne finirebbero nel suo account. Vuole l'account del cliente, non quello amministratore (MCC).
+
+`--offerte` compila le offerte dei gruppi di annunci, che altrimenti Editor segna in giallo. `metrics.csv` è quello scritto da `analyze.py` di shoppinggeddor: il CPC massimo diventa il doppio del CPC medio, il CPA target il costo per conversione reale del gruppo. Se il file non c'è più, usa valori unici concordati con l'utente: `--offerte "cpc=1,cpa=40"`.
 
 Escono due file:
 - `Nome_Cliente_1_campagne_editor.csv`: campagne in pausa, località, gruppi, keyword, annunci, negative.
@@ -56,7 +58,8 @@ Se nell'account c'è già una campagna con lo stesso nome, l'import la modifica 
 Per la guida di Google il giallo è un avviso e non impedisce di pubblicare; il rosso è un errore e va corretto. Se l'utente manda uno screenshot con campi segnati, guarda prima il colore.
 
 - **Includi partner di ricerca, Includi Rete Display su "Disattivato"**: è la scelta voluta. Editor ha una regola integrata che avvisa quando i partner sono spenti.
-- **CPC max, CPM, CPA target, CPV vuoti nel gruppo di annunci**: con Massimizza le conversioni o il valore restano vuoti, le offerte le decide Google. Non riempirli con valori di comodo come 0,01: oggi verrebbero ignorati, ma il giorno in cui si passa a un CPA target o al CPC manuale diventerebbero un limite vero e fermerebbero il gruppo. Vanno compilati solo con CPC manuale (il CPC massimo).
+- **CPC max, CPM, CPA target, CPV vuoti nel gruppo di annunci**: si compilano con `--offerte`. Con Massimizza le conversioni o il valore non cambiano niente, perché Google usa solo l'offerta della strategia attiva. Mai valori di comodo come 0,01: il giorno in cui si passa al CPC manuale o a un CPA target diventerebbero un limite vero e fermerebbero il gruppo. Se l'utente mette un CPA target sulla campagna, ricordagli che quello del gruppo vince e va rivisto.
+- **Campagne già importate in Editor**: non serve rifare tutto. `--offerte ... --solo-offerte` scrive `Nome_Cliente_3_offerte_gruppi_editor.csv`, che aggiorna solo quei campi nei gruppi con lo stesso nome.
 - **Segno rosso**: apri la riga e leggi il testo sotto il pannello di modifica. Se dipende dal file, correggi l'Excel o lo script e rigenera.
 
 ## Il passaggio su AI Max
@@ -74,6 +77,8 @@ Se una colonna o un valore risulta scritto in modo diverso, rilancia la conversi
 |---|---|
 | `--account 123-456-7890` | Sempre, salvo che l'ID sia già nell'Excel. Accetta anche le 10 cifre di fila |
 | `--senza-account` | Solo se l'utente vuole un file senza colonna Account, per esempio per incollarlo in più account |
+| `--offerte metrics.csv` | Sempre, se c'è il `metrics.csv` di shoppinggeddor. In alternativa `"cpc=1,cpa=40"`, in euro interi |
+| `--solo-offerte` | Le campagne sono già in Editor e mancano solo le offerte dei gruppi |
 | `--stato enabled` | L'utente vuole le campagne già attive. Di base sono in pausa |
 | `--budget "Campagna=120"` | Budget mancante o diverso dall'Excel. Ripetibile |
 | `--localita "ID:Nome"` | Regioni, città o paesi che lo script non conosce. ID dalla tabella geotargets di Google |
@@ -89,5 +94,6 @@ Se una colonna o un valore risulta scritto in modo diverso, rilancia la conversi
 A ogni modifica: aumenta la versione di 0.1 nel titolo e in "Versione corrente", aggiungi una riga al changelog e ripacchetta con lo stesso nome, `shoppinggeddor-editor`.
 
 ## Changelog
+- **0.3** (15/12/2026): offerte dei gruppi compilate con i dati reali (`--offerte`) e file a parte per aggiornare i gruppi già importati (`--solo-offerte`).
 - **0.2** (15/12/2026): colonna Account con l'ID cliente su ogni riga, obbligatoria; letta anche "Italia, opzione Presenza" e separate le località da escludere; spiegati i triangoli gialli di Editor.
 - **0.1** (15/12/2026): prima versione. Conversione generica per cliente, blocco sugli errori, rilettura automatica, confronto con un export di Editor.

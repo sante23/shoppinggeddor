@@ -74,6 +74,14 @@ def main():
         for k in ("EU political ads", "Bid Strategy Type", "Networks", "AI Max", "Text customization", "Final URL expansion"):
             if not d.get(k): bad.append(f"{L(d)}: manca {k}, Editor metterebbe il suo valore predefinito")
         if d["Campaign"] not in {x["Campaign"] for x in by("localita")}: bad.append(f"{L(d)}: campagna senza localita'")
+    OFF = ("Max CPC", "Max CPM", "Target CPA", "Max CPV", "Target CPV", "Target CPM"); con = [d for d in by("gruppo") if any(d.get(k) for k in OFF)]
+    for d in R:
+        if d["_t"] != "gruppo" and any(d.get(k) for k in OFF): bad.append(f"{L(d)}: offerta su una riga che non e' un gruppo")
+    for d in con:
+        for k in OFF:
+            if not re.fullmatch(r"[1-9]\d*", d.get(k, "")): bad.append(f"{L(d)}: {k} '{d.get(k, '')}', serve un numero intero da 1 in su")
+    if con and len(con) < len(by("gruppo")): bad.append(f"Offerte compilate solo su {len(con)} gruppi su {len(by('gruppo'))}")
+    if by("gruppo"): print(f"Offerte dei gruppi: {len(con)} compilate su {len(by('gruppo'))}")
     for d in by("localita"):
         if not d.get("ID", "").isdigit(): bad.append(f"{L(d)}: ID localita' non numerico")
     for d in R:

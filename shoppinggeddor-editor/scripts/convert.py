@@ -5,17 +5,19 @@ Uso:
   python convert.py CLIENTE.xlsx --account 123-456-7890 --out CARTELLA [--nome Cliente] [--stato paused|enabled]
                     [--budget "Nome campagna=120"] [--localita "2380:Italy"] [--lingua it]
                     [--pin] [--politica-ue no|si] [--solo-controllo]
+                    [--offerte metrics.csv | --offerte "cpc=1,cpa=40"] [--solo-offerte]
                     [--valore "AI Max=Off"] [--colonna "AI Max=Nuovo nome"]   (se la versione di Editor usa nomi diversi)
 
 Scrive:
   <Nome>_1_campagne_editor.csv  campagne, localita, gruppi, keyword, annunci RSA, negative
   <Nome>_2_asset_editor.csv     sitelink, callout, snippet strutturati (se il foglio Asset esiste)
+  <Nome>_3_offerte_gruppi_editor.csv  con --solo-offerte, al posto degli altri due: aggiorna i gruppi gia' importati
 
 Niente e' legato a un cliente: nomi campagna, gruppi, budget, paese e lingua arrivano dall'Excel.
 Se trova errori che Editor rifiuterebbe NON scrive i file: elenca dove correggere ed esce con codice 1.
 Le regole e le fonti sono in references/regole_editor.md.
 """
-import argparse, csv, difflib, os, re, subprocess, sys, tempfile, unicodedata
+import argparse, csv, difflib, math, os, re, subprocess, sys, tempfile, unicodedata
 from collections import Counter, defaultdict
 from openpyxl import load_workbook
 
@@ -24,6 +26,7 @@ NO_POL, SI_POL = "Doesn't have EU political ads", "Has EU political ads"
 MAIN_COLS = (["Account", "Campaign", "Campaign Type", "Networks", "Budget", "Budget type", "EU political ads", "Languages",
               "Bid Strategy Type", "Targeting method", "Exclusion method", "AI Max", "Text customization",
               "Final URL expansion", "Campaign Status", "Location", "ID", "Ad Group", "Ad Group Status",
+              "Max CPC", "Max CPM", "Target CPA", "Max CPV", "Target CPV", "Target CPM",
               "Keyword", "Criterion Type", "Final URL", "Ad type"]
              + [c for i in range(1, 16) for c in (f"Headline {i}", f"Headline {i} position")]
              + [f"Description {i}" for i in range(1, 5)] + ["Path 1", "Path 2", "Status"])
@@ -443,6 +446,34 @@ def leggi_asset(wb, camp, imp, es):
     return uni
 
 
+def leggi_offerte(a, gruppi, imp, es):
+    """Offerte dei gruppi. Conta solo quella della strategia attiva, le altre restano ferme: per questo devono essere
+    valori credibili, non 0,01, che strozzerebbe il gruppo il giorno in cui si cambia strategia.
+    Euro interi: cosi' Editor non puo' leggere 0.80 come 80 in un'installazione con la virgola decimale."""
+    if not a.offerte: return {}
+    fisse = dict(re.findall(r"(cpc|cpa)\s*=\s*(\d+)(?![\d.])", a.offerte.lower()))
+    if not os.path.exists(a.offerte):
+        if set(fisse) != {"cpc", "cpa"} or not all(int(v) for v in fisse.values()):
+            es.errori.append(f"--offerte '{a.offerte}': indica il metrics.csv di shoppinggeddor oppure \"cpc=1,cpa=40\" in euro interi"); return {}
+        cpc = {k: int(fisse["cpc"]) for k in gruppi}; cpa = {k: int(fisse["cpa"]) for k in gruppi}
+    else:
+        with open(a.offerte, encoding="utf-8-sig", newline="") as f: M = list(csv.DictReader(f))
+        n = lambda r, k: float(r.get(k) or 0); cpc, cpa = {}, {}
+        costo = lambda R: sum(n(r, "shop_current_cost") + n(r, "shop_ly_cost") for r in R); conv = lambda R: sum(n(r, "shop_current_conv") + n(r, "shop_ly_conv") for r in R)
+        for c, g in gruppi:
+            R = [r for r in M if norm(r.get("ad_group")) == norm(g)]
+            if len(R) > 1: R = [r for r in R if norm(r.get("campagna")) in norm(c)]
+            if len(R) != 1: es.errori.append(f"--offerte: il gruppo '{c} > {g}' non si trova in {os.path.basename(a.offerte)}"); continue
+            r = R[0]; medi = [n(r, f"{k}_cost") / n(r, f"{k}_clicks") for k in ("q_current", "shop_current") if n(r, f"{k}_clicks")]
+            base = R if conv(R) >= 5 else [x for x in M if x.get("campagna") == r.get("campagna")]   # poche conversioni: media della campagna
+            if base is not R: es.avvisi.append(f"{g}: meno di 5 conversioni, il CPA viene dalla media di tutta la campagna")
+            if not medi or not conv(base): es.errori.append(f"--offerte: dati insufficienti per '{g}'. Usa --offerte \"cpc=1,cpa=40\""); continue
+            cpc[c, g] = max(1, math.ceil(2 * max(medi))); cpa[c, g] = max(1, round(costo(base) / conv(base)))
+    for c, d in imp.items():
+        if d.get("Bid Strategy Type") == "Manual CPC": es.avvisi.append(f"{c}: con CPC manuale il CPC massimo conta davvero ed e' arrotondato all'euro. Rivedilo prima di attivare")
+    return {k: {"Max CPC": str(cpc[k]), "Max CPM": "1", "Target CPA": str(cpa[k]), "Max CPV": "1", "Target CPV": "1", "Target CPM": "1"} for k in cpc}
+
+
 def scrivi(path, cols, rows, nomi={}):
     """UTF-16 con tabulazioni: e' il formato 'Testo Unicode' che Google indica per i file da Excel."""
     usate = [c for c in cols if any(r.get(c) for r in rows)]
@@ -460,14 +491,17 @@ def main():
     p.add_argument("--lingua", help="codice (es. it). Di norma non serve: Google ha tolto la lingua dalle campagne Search")
     p.add_argument("--pin", action="store_true", help="applica la colonna 'Pin suggerito'")
     p.add_argument("--politica-ue", choices=["no", "si"], default="no"); p.add_argument("--solo-controllo", action="store_true")
+    p.add_argument("--offerte", help='compila le offerte dei gruppi: metrics.csv di shoppinggeddor oppure "cpc=1,cpa=40"')
+    p.add_argument("--solo-offerte", action="store_true", help="scrive solo il file che aggiorna le offerte dei gruppi gia' importati")
     p.add_argument("--valore", action="append", default=[], help='cambia un valore di campagna, es. "AI Max=Off"')
     p.add_argument("--colonna", action="append", default=[], help='rinomina una colonna, es. "AI Max=Nuovo nome"')
     a = p.parse_args()
     for opt in ("valore", "colonna"):
         for x in getattr(a, opt):
-            if x.split("=")[0] not in MAIN_COLS + ASSET_COLS or "=" not in x: p.error(f"--{opt} '{x}': usa COLONNA=... con una di queste colonne: {', '.join(MAIN_COLS[:23])}")
+            if x.split("=")[0] not in MAIN_COLS + ASSET_COLS or "=" not in x: p.error(f"--{opt} '{x}': usa COLONNA=... con una di queste colonne: {', '.join(MAIN_COLS[:29])}")
     valori, nomi = (dict(x.split("=", 1) for x in getattr(a, o)) for o in ("valore", "colonna"))
     es = Esito(); wb = Foglio(a.xlsx)
+    if a.solo_offerte and not a.offerte: p.error("--solo-offerte vuole anche --offerte")
     if a.account and a.senza_account: p.error("--account e --senza-account insieme non hanno senso")
     if any("=" not in x for x in a.budget): p.error('--budget vuole il formato "Nome campagna=120"')
 
@@ -482,7 +516,8 @@ def main():
         es.errori = [e for e in es.errori if not e.startswith(f"Impostazioni, {c}:")]; es.mano = [e for e in es.mano if not e.startswith(f"{c}:")]
         es.avvisi.append(f"La campagna '{c}' non ha gruppi nell'Excel: lasciata fuori dal file, con le sue {n} negative")
     if not imp and not es.errori: es.errori.append("Nessuna campagna con almeno un gruppo e un annuncio")
-    camp = list(imp)
+    camp = list(imp); off = leggi_offerte(a, gruppi, imp, es)
+    if a.offerte: es.mano = [x for x in es.mano if "imposta tu il CPC massimo" not in x]
     for n in negs:
         col = [k for k in kws if k["c"] == n["c"] and (not n["g"] or n["g"] == k["g"]) and blocca(n, k)]
         if col: es.avvisi.append(f"La negativa '{n['k']}' ({n['g'] or 'tutta la campagna ' + n['c']}) blocca le tue keyword: " + ", ".join(k["k"] for k in col[:5]))
@@ -496,7 +531,7 @@ def main():
                   "Final URL expansion": d["Final URL expansion"], "Campaign Status": a.stato.capitalize()})
         R[-1].update({k: v for k, v in valori.items() if k not in ("Account", "Campaign")})
     R += [{"Campaign": c, "Location": n, "ID": i} for c, d in imp.items() for n, i in d["geo"]]
-    R += [{"Campaign": c, "Ad Group": g, "Ad Group Status": "Enabled"} for c, g in gruppi]
+    R += [{"Campaign": c, "Ad Group": g, "Ad Group Status": "Enabled", **off.get((c, g), {})} for c, g in gruppi]
     R += [{"Campaign": k["c"], "Ad Group": k["g"], "Keyword": k["k"], "Criterion Type": k["m"], "Final URL": k["u"], "Status": "Enabled"} for k in kws]
     for x in ads:
         r = {"Campaign": x["c"], "Ad Group": x["g"], "Ad type": "Responsive search ad", "Final URL": x["u"], "Path 1": x["p1"], "Path 2": x["p2"], "Status": "Enabled"}
@@ -512,14 +547,21 @@ def main():
     print(f"\nAccount {acc or 'non indicato'}\nCampagne {len(camp)} | gruppi {len(gruppi)} | keyword {len(kws)} | annunci {len(ads)} | negative di campagna "
           f"{sum(not n['g'] for n in negs)} | negative di gruppo {sum(bool(n['g']) for n in negs)} | asset {len(ass)}")
     for c, d in imp.items(): print(f"  {c}: {d.get('Budget')}/giorno, {d.get('Bid Strategy Type')}, {d['Networks']}, {', '.join(n for n, _ in d['geo'])}, AI Max {d['AI Max']}, stato {a.stato}")
+    if off:
+        print("\nOfferte dei gruppi (euro): CPC max e CPA target; CPM e CPV a 1, non si usano sulla rete di ricerca")
+        for (c, g), o in off.items(): print(f"  {c} > {g}: CPC {o['Max CPC']}, CPA {o['Target CPA']}")
     if es.errori: print("\nFILE NON SCRITTI: correggi gli errori e rilancia."); sys.exit(1)
     if a.solo_controllo: return
     nome = a.nome or re.sub(r"^\d{6,}-", "", os.path.splitext(os.path.basename(a.xlsx))[0])
     nome = re.sub(r"[^\w.-]+", "_", nome).strip("_"); os.makedirs(a.out, exist_ok=True)
+    chk = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_import.py")
+    if a.solo_offerte:
+        f3 = os.path.join(a.out, f"{nome}_3_offerte_gruppi_editor.csv"); scrivi(f3, MAIN_COLS, [r for r in R if r.get("Ad Group Status")], nomi)
+        print("\nScritto:", f3, sep="\n  "); print("\n--- Rilettura del file ---", flush=True)
+        sys.exit(subprocess.run([sys.executable, chk, f3, *[y for x in a.colonna for y in ("--colonna", x)]]).returncode)
     f1 = os.path.join(a.out, f"{nome}_1_campagne_editor.csv"); files = [f1]; scrivi(f1, MAIN_COLS, R, nomi)
     if ass: f2 = os.path.join(a.out, f"{nome}_2_asset_editor.csv"); scrivi(f2, ASSET_COLS, ass, nomi); files.append(f2)
     print("\nScritti:", *files, sep="\n  ")
-    chk = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_import.py")
     print("\n--- Rilettura dei file ---", flush=True)
     sys.exit(subprocess.run([sys.executable, chk, *files, "--xlsx", a.xlsx, *[y for x in a.colonna for y in ("--colonna", x)]]).returncode)
 
