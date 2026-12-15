@@ -16,6 +16,17 @@ Versione corrente: **0.3** (15/12/2026)
 
 - **Claude (app e web):** scarica [release/shoppinggeddor-v0.3.skill](release/shoppinggeddor-v0.3.skill) e caricalo dove si gestiscono le skill.
 - **Claude Code:** `git clone https://github.com/sante23/shoppinggeddor.git ~/.claude/skills/shoppinggeddor`
+- **Skill per l'import in Editor:** scarica [release/shoppinggeddor-editor-v0.1.skill](release/shoppinggeddor-editor-v0.1.skill) e caricalo allo stesso modo. Con Claude Code, dopo il clone: `ln -s ~/.claude/skills/shoppinggeddor/shoppinggeddor-editor ~/.claude/skills/shoppinggeddor-editor`
+
+## Dall'Excel a Google Ads Editor
+
+`shoppinggeddor-editor` è una seconda skill, separata, che trasforma l'Excel nei CSV da importare in Google Ads Editor (Account > Importa > Da file). Vale per ogni cliente con lo stesso formato di Excel: campagne, gruppi, budget, offerta e paese vengono letti dal file.
+
+- Scrive un file con campagne, località, gruppi, keyword, annunci e negative, e uno a parte con sitelink, callout e snippet, che a livello account valgono per tutte le campagne.
+- Se trova qualcosa che Editor rifiuterebbe (testi lunghi, URL rotti, gruppi inesistenti) non scrive niente e indica foglio e riga.
+- Le campagne arrivano in pausa, con AI Max, testi generati ed espansione dell'URL spenti: da Editor 2.14 sono accesi di base nelle nuove Search.
+
+Per usarla: allega l'Excel e scrivi "preparami il file per Google Ads Editor". I CSV sono controllati sulle regole di Google, ma la prima volta conviene confrontarli con un export del proprio Editor: la skill spiega come.
 
 ## Come usarla
 
@@ -91,6 +102,7 @@ Vendite online per brand e tipo di prodotto, per esempio il report Shopify "Arti
 - `scripts/`: caricamento dei report (`load_reports.py`), analisi (`analyze.py`), negative (`negatives.py`), controlli sui testi (`validate_plan.py`), Excel (`build_xlsx.py`).
 - `references/`: regole per i testi, liste base di negative, schema di `plan.json`, struttura del report.
 - `assets/example_plan.json`: un piano completo di 27 ad group per un e-commerce moda di esempio.
+- `shoppinggeddor-editor/`: la skill per l'import in Google Ads Editor, con i suoi script e le regole con le fonti. Ha un pacchetto suo e non va inclusa in quello di `shoppinggeddor`.
 - `release/`: i pacchetti `.skill` di ogni versione.
 
 Richiede Python con `pandas` e `openpyxl`.
@@ -102,3 +114,9 @@ Richiede Python con `pandas` e `openpyxl`.
 | 0.3 | 15/12/2026 | Elenco dei report e delle colonne da allegare; numeri in formato italiano |
 | 0.2 | 15/12/2026 | Repo pubblico dedicato, esempio anonimizzato |
 | 0.1 | 14/12/2026 | Prima versione (non pubblica) |
+
+### shoppinggeddor-editor
+
+| Versione | Data | Note |
+| --- | --- | --- |
+| 0.1 | 15/12/2026 | Prima versione: dall'Excel ai CSV per Google Ads Editor |
